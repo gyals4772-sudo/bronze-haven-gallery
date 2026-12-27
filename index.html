@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#112c36">
-<meta name="description" content="북문 성벽 광장부터 옛 제련소까지, 29곳의 지도와 풍경. 브론즈 헤이븐 주민 36명의 의상 8종과 표정, 네 번의 축제를 만나보세요.">
+<meta name="description" content="청동종 시장에서 황동 부두까지. 브론즈 헤이븐 주민 36명의 의상 8종과 표정, 네 번의 축제를 만나보세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gyals4772-sudo.github.io/bronze-haven-gallery/">
 <meta property="og:title" content="브론즈 헤이븐 · 인물 도감">
@@ -14,9 +14,9 @@
 <link rel="icon" href="crest.svg" type="image/svg+xml">
 <link rel="preload" href="type/Hahmlet.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="port/harbour.webp" as="image">
-<link rel="stylesheet" href="haven.css?v=5">
-<script src="data.js" defer></script>
-<script src="haven.js?v=5" defer></script>
+<link rel="stylesheet" href="haven.css?v=2">
+<script src="data.js?v=3" defer></script>
+<script src="haven.js?v=3" defer></script>
 </head>
 <body>
 <svg id="symbols" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
@@ -33,6 +33,7 @@
 <symbol viewBox="0 0 24 24" id="grid"><path d="M3 3h7v7H3zm0 11h7v7H3zm11 0h7v7h-7zm0-11h7v7h-7z"/></symbol>
 <symbol viewBox="0 0 24 24" id="gift"><path d="M5 12v9h14v-9M3 8h18v4H3zm9 0v13M12 8c0-7-7-7-7-3 0 3 3 3 7 3s7 0 7-3c0-4-7-4-7 3Z"/></symbol>
 <symbol viewBox="0 0 24 24" id="pin"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol viewBox="0 0 24 24" id="heart"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z"/></symbol>
 </svg>
 <a class="skip" href="#directory">인물 목록으로 이동</a>
 <header class="mast">
@@ -42,8 +43,8 @@
    <a href="#cast"><svg><use href="#book"/></svg>인물 도감</a>
    <a href="#town"><svg><use href="#pin"/></svg>주민</a>
    <a href="#festival"><svg><use href="#star"/></svg>축제 화보</a>
-   <a href="#districts"><svg><use href="#map"/></svg>구역 안내</a>
-   <a href="#guide"><svg><use href="#grid"/></svg>플레이 안내</a>
+   <a href="#inner"><svg><use href="#heart"/></svg>속옷 도감</a>
+   <a href="#guide"><svg><use href="#map"/></svg>플레이 안내</a>
   </nav>
   <a href="#saved" class="saved" aria-label="책갈피"><svg><use href="#ribbon"/></svg><span>책갈피</span><strong id="count">0</strong></a>
  </div>
@@ -84,12 +85,11 @@
   </div>
   <div id="festivalNote"></div>
   <div class="cards" id="cards"></div>
-  <section id="atlasBody" hidden></section>
   <section id="guideBody" hidden></section>
   <noscript>브론즈 헤이븐 인물 도감은 자바스크립트가 필요합니다. <a href="catalog.csv">전체 그림 목록 내려받기</a></noscript>
  </div>
 </main>
-<footer><div class="wrap"><span><img alt="" src="crest.svg" width="28" height="28"> BRONZE HAVEN</span><a href="#cast">인물 도감</a><a href="#town">주민</a><a href="#festival">축제 화보</a><a href="#districts">구역 안내</a><a href="#guide">플레이 안내</a><a href="https://lunatalk.chat/character/detail/76611#charDescriptionHost" target="_blank" rel="noopener noreferrer">루나톡 도감 · 19+ ↗</a><button type="button" id="up">맨 위로 ↑</button></div></footer>
+<footer><div class="wrap"><span><img alt="" src="crest.svg" width="28" height="28"> BRONZE HAVEN</span><a href="#cast">인물 도감</a><a href="#town">주민</a><a href="#festival">축제 화보</a><a href="#inner">속옷 도감</a><a href="#guide">플레이 안내</a><button type="button" id="up">맨 위로 ↑</button></div></footer>
 <dialog id="folio" aria-label="인물 상세 보기"></dialog>
 <dialog id="viewer" aria-label="큰 그림"></dialog>
 </body></html>
