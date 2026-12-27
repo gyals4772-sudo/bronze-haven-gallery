@@ -25,7 +25,7 @@ const topics={
  town:['거리에서 만난 이웃','매일 마주치는 열세 가지 얼굴.<br>골목과 가게, 저택을 오가는 주민들을 만나 보세요.','주민 도감'],
  festival:['축제의 밤','계절의 마지막 날, 특별한 순간을 함께한 사람들.<br>봄의 화관에서 겨울의 소원별까지, 네 번의 밤을 펼쳐 보세요.','축제 화보'],
  saved:['다시 만나고 싶은 사람','책갈피를 꽂아 둔 인물을 한곳에 모았어요.<br>이 브라우저에만 저장돼요.','내 책갈피'],
- guide:['항구에서의 첫날','가게 문을 열까요, 북문을 나서 볼까요?<br>세 가지 시작과 공방 생활, 축제에 참여하는 법을 소개해요.','플레이 안내']
+ guide:['항구에서의 첫날','가게 문을 열까요, 북문을 나서 볼까요?<br>여행자와 공방주, 두 가지 시작과 축제를 소개해요.','플레이 안내']
 };
 const describe=(c,i,n)=>{
  const w=wardrobes(c,i);return [c.name,w.name,w.scenes[n-1]].join(' · ')
@@ -117,7 +117,7 @@ function setPage(page,reset=true){
  $('#heading').textContent=topics[page][0];$('#lead').innerHTML=topics[page][1];$('#count').textContent=pins.size;
  $('#hero').dataset.page=page;
  if(guide)pageCover();
- $('#facts').innerHTML=({town:'<span><b>13</b> 주민</span><i></i><span><b>151</b> 표정과 상황</span>',festival:'<span><b>36</b> 인물</span><i></i><span><b>144</b> 축제 장면</span>',guide:'<span><b>3</b> 시작</span><i></i><span><b>2</b> 전공</span><i></i><span><b>4</b> 계절</span>'})[page]||'<span><b>36</b> 주요 인물</span><i></i><span><b>8</b> 공개 의상</span><i></i><span><b>4</b> 축제</span>';
+ $('#facts').innerHTML=({town:'<span><b>13</b> 주민</span><i></i><span><b>151</b> 표정과 상황</span>',festival:'<span><b>36</b> 인물</span><i></i><span><b>144</b> 축제 장면</span>',guide:'<span><b>2</b> 시작</span><i></i><span><b>2</b> 전공</span><i></i><span><b>4</b> 계절</span>'})[page]||'<span><b>36</b> 주요 인물</span><i></i><span><b>8</b> 공개 의상</span><i></i><span><b>4</b> 축제</span>';
  $('#filters').hidden=cards.hidden=$('#festivalNote').hidden=guide;
  $('#guideBody').hidden=!guide;
  if(guide)showGuide();else filterChange();
@@ -210,9 +210,8 @@ function parseHash(){
  }
 }
 const startStories=[
- ['공방 열기','대장간과 연금술 중 하나를 고르세요. 첫 조합법은 기사단 장검 또는 치유 포션입니다. 계산대와 선반을 놓고 첫 상품을 만들어 보세요.'],
- ['리나와 함께','판매원 리나를 고용한 채 시작합니다. 리나에게 계산대를 맡기고 당신은 생산실에서 다음 주문을 준비해 보세요.'],
- ['여행자로 첫발','북문에 도착한 여행자로 시작합니다. 길드에서 일감을 찾고 여관에 방을 빌려 보세요. 공방을 사기로 합의한 뒤 전공을 고를 수도 있어요.']
+ ['여행자로 첫발','기본 시작은 북문 성벽 광장입니다. 릴리에게 길을 물어보고 길드에서 일감을 찾으세요. 돈을 모아 공방을 산 뒤 전공을 정할 수도 있어요.'],
+ ['공방 열기','청동종 시장의 공방 열쇠와 480P를 받고 시작합니다. 대장간은 기사단 장검, 연금술은 치유 포션이 첫 조합법입니다.']
 ];
 const tour=[
  ['market','청동종 시장','광장의 사람에게 말을 걸어 보세요. 함께 다니기로 한 동료는 이동할 때 따라옵니다.'],

@@ -190,7 +190,7 @@ dialog[open]{animation:folio-in .18s ease-out}
 #guideBody h2{margin:20px 0 14px}
 #guideBody>p{max-width:775px;color:#505a5c}
 .beginnings,.tour{display:grid;gap:22px;margin:24px 0 41px}
-.beginnings{grid-template-columns:repeat(3,1fr)}
+.beginnings{grid-template-columns:repeat(2,1fr)}
 .beginnings article{padding:25px 23px 26px;background:#fffdf8;border:1px solid #ddcfb5;border-top:3px solid #b48b52;box-shadow:0 3px 8px #6834090a}
 .beginnings article span{color:#a67941;font:italic 19px Georgia,serif}
 .beginnings h3{font-size:21px;margin:3px 0 7px}
