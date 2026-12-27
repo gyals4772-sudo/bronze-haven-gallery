@@ -1,6 +1,6 @@
 # 브론즈 헤이븐
 
-[인물 도감](https://gyals4772-sudo.github.io/bronze-haven-gallery/) · [거리의 주민](https://gyals4772-sudo.github.io/bronze-haven-gallery/#town) · [축제 화보](https://gyals4772-sudo.github.io/bronze-haven-gallery/#festival) · [구역 안내](https://gyals4772-sudo.github.io/bronze-haven-gallery/#districts) · [플레이 안내](https://gyals4772-sudo.github.io/bronze-haven-gallery/#guide)
+[인물 도감](https://gyals4772-sudo.github.io/bronze-haven-gallery/) · [거리의 주민](https://gyals4772-sudo.github.io/bronze-haven-gallery/#town) · [축제 화보](https://gyals4772-sudo.github.io/bronze-haven-gallery/#festival) · [속옷 도감](https://gyals4772-sudo.github.io/bronze-haven-gallery/#inner) · [구역 안내](https://gyals4772-sudo.github.io/bronze-haven-gallery/#districts) · [플레이 안내](https://gyals4772-sudo.github.io/bronze-haven-gallery/#guide)
 
 ![청동종 시장의 어느 아침](play/market.jpg)
 
@@ -10,7 +10,7 @@
 
 ## 둘러보기
 
-- 카드를 누르고 **8벌 한눈에**를 선택하면 한 인물의 일상복 4벌과 축제복 4벌을 비교할 수 있어요.
+- 카드를 누르고 **9벌 한눈에**를 선택하면 한 인물의 일상복 4벌과 축제복 4벌, 실내복 1벌을 비교할 수 있어요.
 - 인물 창에서 좌우 방향키로 인물을 넘깁니다. Shift와 방향키를 함께 누르면 장면을 바꿀 수 있습니다. 휴대폰에서는 그림을 옆으로 쓸어 보세요.
 - 책갈피는 사용 중인 브라우저에 저장됩니다. 장면별로 링크도 복사할 수 있어요.
 
@@ -19,7 +19,8 @@
 | 사계절 일상복 | 4,896 |
 | 네 축제 의상과 이벤트 일러스트 | 3,600 |
 | 주민 표정과 상황 | 151 |
-| 합계 | 8,647 |
+| 실내복 표정과 상황 | 811 |
+| 합계 | 9,458 |
 
 [장면 목록](catalog.csv)에서 한국어 이름과 그림 파일, 장면별 링크를 확인할 수 있습니다. 파일 번호는 이 도감의 표시 순서입니다.
 
