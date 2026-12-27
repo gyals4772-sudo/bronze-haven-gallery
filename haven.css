@@ -258,3 +258,32 @@ dialog[open]{animation:folio-in .18s ease-out}
 .lt-room{display:inline-flex;color:#1e5c5f;font-size:13px;font-weight:700;align-items:center;min-height:38px;padding:6px 0;margin:2px 0 0;text-decoration:underline;text-underline-offset:4px}.card-info small{word-break:keep-all;overflow-wrap:anywhere}footer .wrap{flex-wrap:wrap}
 
 .tour.chores figure{grid-column:auto}.tour.chores button img{aspect-ratio:918/614;object-fit:contain}.tour.chores figure:last-child{grid-column:1/-1}
+/* District guide */
+#atlasBody{max-width:1104px;margin:auto;line-height:1.75}
+.compass{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding-bottom:25px;border-bottom:1px solid #cbb994}
+.compass a{font-size:14px;font-weight:600;padding:8px 16px;background:#fbf7eb;border:1px solid #c3b598;border-radius:6px}
+.compass a:hover{border-color:#2d7166}
+.compass a[aria-current]{background:#16433e;color:#fff3d0;border-color:#16433e}
+.atlas-chapter{margin:30px 0 52px}
+.atlas-chapter h2{margin-bottom:6px}
+.atlas-chapter>p{max-width:54em;color:#495e5c;line-height:1.9;margin:0 0 21px}
+.scenery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:29px 23px}
+.scenery figure{margin:0;overflow:hidden}
+.scenery button{display:block;width:100%;position:relative;overflow:hidden;border-radius:8px;background:#234741}
+.scenery img,.district-links img{display:block;width:100%;aspect-ratio:1.48;object-fit:cover;transition:transform .36s}
+.scenery button:hover img{transform:scale(1.033)}
+.scenery svg{position:absolute;bottom:10px;right:10px;color:#fff4d6;background:#081f2abc;border-radius:6px;padding:8px;width:34px;height:34px}
+.scenery h4{margin:12px 0 2px;font-family:Hahmlet,serif;color:#16433e;font-size:18px}
+.scenery p,.district-links p{margin:0;color:#465457;font-size:14px;line-height:1.82}
+.district-links{display:grid;gap:19px;margin-bottom:16px}
+.district-links a{display:grid;align-items:center;grid-template-columns:200px 1fr;gap:24px}
+.district-links img{border-radius:7px;background:#234741}
+.district-links svg{margin-left:10px;vertical-align:middle}
+.district-links h3{margin:0 0 5px;font-family:Hahmlet,serif;color:#16433e;font-size:19px}
+.district-links a:hover h3{text-decoration:underline;text-underline-offset:5px}
+#guideBody>.primary+h2{margin-top:43px}
+@media(min-width:761px) and (max-width:1170px){.bar nav{gap:clamp(12px,2vw,22px)}.bar nav svg{display:none}.bar{gap:12px}}
+@media(max-width:935px){.scenery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.compass{gap:6px}.compass a{padding:6px 10px;font-size:13px}.atlas-chapter{margin:20px 0 37px}.district-links a{grid-template-columns:136px 1fr;gap:14px}.district-links h3{font-size:17px}}
+@media(max-width:580px){.scenery,.district-links a{grid-template-columns:1fr}.district-links{gap:28px}.scenery{gap:25px}.bar nav a{padding-inline:1px;white-space:nowrap;font-size:clamp(11px,3.44vw,14px)}.atlas-chapter>p{font-size:14px}.district-links a{gap:10px}.compass{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.compass a{padding:7px 2px;text-align:center}}
+@media(prefers-reduced-motion:reduce){.scenery button:hover img{transform:none}}

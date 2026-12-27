@@ -1,12 +1,12 @@
 # 브론즈 헤이븐
 
-[인물 도감](https://gyals4772-sudo.github.io/bronze-haven-gallery/) · [거리의 주민](https://gyals4772-sudo.github.io/bronze-haven-gallery/#town) · [축제 화보](https://gyals4772-sudo.github.io/bronze-haven-gallery/#festival) · [플레이 안내](https://gyals4772-sudo.github.io/bronze-haven-gallery/#guide)
+[인물 도감](https://gyals4772-sudo.github.io/bronze-haven-gallery/) · [거리의 주민](https://gyals4772-sudo.github.io/bronze-haven-gallery/#town) · [축제 화보](https://gyals4772-sudo.github.io/bronze-haven-gallery/#festival) · [구역 안내](https://gyals4772-sudo.github.io/bronze-haven-gallery/#districts) · [플레이 안내](https://gyals4772-sudo.github.io/bronze-haven-gallery/#guide)
 
 ![청동종 시장의 어느 아침](play/market.jpg)
 
 청동종이 울리면 시장의 가게들이 문을 엽니다. 공방에 들러 첫 장검을 벼리거나, 황동 부두로 나가 낚싯줄을 던져 보세요.
 
-주요 인물 36명의 의상과 표정, 거리의 주민 13종을 담은 그림 도감입니다. 생일이나 선물, 직업으로도 인물을 찾을 수 있어요. 게임 속 지도와 제작, 청소와 요리, 마주 앉아 먹는 식사와 네 계절의 축제는 [플레이 안내](https://gyals4772-sudo.github.io/bronze-haven-gallery/#guide)에서 볼 수 있습니다.
+주요 인물 36명의 의상과 표정, 거리의 주민 13종을 담은 그림 도감입니다. 구역 안내에서 항구와 도시, 성문 밖의 29곳을 둘러보세요. 생일이나 선물, 직업으로도 인물을 찾을 수 있어요. 게임 속 지도와 제작, 청소와 요리, 마주 앉아 먹는 식사와 네 계절의 축제는 [플레이 안내](https://gyals4772-sudo.github.io/bronze-haven-gallery/#guide)에서 볼 수 있습니다.
 
 ## 둘러보기
 

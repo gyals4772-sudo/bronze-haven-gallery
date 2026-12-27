@@ -21,7 +21,200 @@ const seasonIcons=[
  '<path d="M4 17C2 7 12 7 20 3c0 10-1 18-12 16m-5 3 12-12M8 16v-4"/>',
  '<path d="M12 2v20m-9-5L21 7M3 7l18 10M9 4l3 2 3-2M9 20l3-2 3 2M4 10l3-1V6m10 0v3l3 1M4 14l3 1v3m10 0v-3l3-1"/>'
 ].map((p,i)=>'<svg aria-hidden="true" viewBox="0 0 24 24" style="color:'+['#ac586a','#237163','#ab5929','#497899'][i]+'">'+p+'</svg>');
+const districts=[
+ {
+  "name": "북문에서 시장까지",
+  "key": "market",
+  "short": "북문과 시장",
+  "cover": 303,
+  "about": "성벽 광장을 지나 종탑 아래로 내려오면 마르타가 빵을 굽고 있어요. 만물 재료상회에서 장을 본 뒤 길드 의뢰를 고르거나, 공동주택에 들러 빈방을 알아보세요.",
+  "cards": [
+   [
+    324,
+    "북문 성벽 광장",
+    "문을 지키는 경비병에게 길을 물어보세요. 가을에는 활쏘기 대회가, 겨울에는 별빛 콘테스트가 열립니다."
+   ],
+   [
+    341,
+    "북문 공동주택",
+    "구직자와 장인들이 이웃인 주택입니다. 정착할 곳을 찾는다면 108호의 집값부터 물어보세요."
+   ],
+   [
+    303,
+    "청동종 시장",
+    "첫 종이 울리면 빵집의 아침 장사와 공방의 하루가 시작돼요. 봄에는 광장에서 직접 딴 꽃을 출품할 수 있어요."
+   ],
+   [
+    318,
+    "모험가 길드",
+    "릴리가 받는 의뢰를 살펴보세요. 숲에서 모은 버섯이나 광산에서 캔 보석을 기다리는 사람도 있습니다."
+   ],
+   [
+    316,
+    "마르타 빵집",
+    "갓 구운 빵을 사러 왔다가 맞은편 손님과 아침을 함께 먹을 수 있어요. 수확제에는 호박 파이가 나옵니다."
+   ],
+   [
+    317,
+    "만물 재료상회",
+    "코코아와 피피가 번갈아 가게를 지킵니다. 첫 제작에 모자란 재료와 선반 값을 물어보세요."
+   ]
+  ]
+ },
+ {
+  "name": "남쪽 항구와 골목",
+  "key": "port",
+  "short": "부두와 골목",
+  "cover": 304,
+  "about": "선창에서 낚싯줄을 드리우고 해변까지 걸어 보세요. 저녁엔 붉은 멧돼지 주점에서 끼니를 해결할 수 있어요. 골목의 밀수 상점도 그때 문을 엽니다.",
+  "cards": [
+   [
+    304,
+    "황동 부두",
+    "상선이 짐을 내리는 선창입니다. 미끼와 낚싯대를 챙겼다면 물가에서 낚시할 자리를 찾아보세요."
+   ],
+   [
+    319,
+    "황금 상단 무역소",
+    "마리카가 맡은 무역소입니다. 멀리서 건너온 물건의 값과 필요한 수량을 직접 흥정해 보세요."
+   ],
+   [
+    330,
+    "황동 해변",
+    "파라솔 아래서 쉬거나 해변을 산책하세요. 여름 바다축제에는 평소에 잡아 둔 물고기도 출품할 수 있어요."
+   ],
+   [
+    331,
+    "해변의 얕은 물가",
+    "모래사장에서 바다로 몇 걸음만 더 가면 발목을 적시는 물가입니다. 함께 온 동료와 물장구를 쳐 보세요."
+   ],
+   [
+    305,
+    "붉은 멧돼지 주점",
+    "저녁이면 광부와 모험가가 한 식탁에 모입니다. 오스카에게 하룻밤 묵을 방을 물어보세요."
+   ],
+   [
+    326,
+    "주점 2층 여관",
+    "계단 위 201호가 여행자용 객실입니다. 숙박을 합의하면 이곳 침대에서 다음 아침을 맞을 수 있어요."
+   ],
+   [
+    306,
+    "뒷골목",
+    "천막이 늘어선 빈민가와 등불이 켜지는 길이 이어집니다. 광장에서는 듣기 힘든 이야기가 오갑니다."
+   ],
+   [
+    320,
+    "까마귀단 밀수 상점",
+    "낮에는 문을 걸어 잠급니다. 오후 6시가 지나면 희귀한 물건의 행방과 값을 물어볼 수 있어요."
+   ]
+  ]
+ },
+ {
+  "name": "은빛 언덕과 물안개 학구",
+  "key": "hill",
+  "short": "언덕과 학구",
+  "cover": 307,
+  "about": "기사단과 두 예배 공간을 지나 돌다리를 건너면 물안개 학구입니다. 학회에선 들고 온 광물을 감정받고, 서고에서 새 도면의 단서를 찾을 수 있어요.",
+  "cards": [
+   [
+    307,
+    "은빛 언덕",
+    "흰 돌계단 위에 신전과 기사단, 세 가문의 저택이 모여 있습니다. 봄에는 꽃길을 따라 걸어 보세요."
+   ],
+   [
+    321,
+    "은빛 기사단 본부",
+    "기사단이 보급을 준비하고 치안대가 수배판을 관리합니다. 붙잡은 도둑을 인계할 곳도 여기예요."
+   ],
+   [
+    308,
+    "은빛 신전",
+    "푸른 유리창으로 빛이 드는 새벽 별의 제단입니다. 사제의 안내를 받아 예배를 보거나 시온의 소식을 물어보세요."
+   ],
+   [
+    313,
+    "혼례 예배당",
+    "오래 함께한 두 사람이 혼인 서약을 나누는 곳입니다. 은빛 신전 옆에 별도 입구가 있어요."
+   ],
+   [
+    309,
+    "물안개 학구",
+    "강에 놓인 돌다리 너머로 연구자들이 오갑니다. 라피스에게 광석의 정체를, 베아트릭스에게 연금술을 물어보세요."
+   ],
+   [
+    322,
+    "학회 대도서관",
+    "도면을 찾는다면 서고부터 살펴보세요. 아직 배우지 못한 조합법을 누구에게 배울 수 있는지 알아볼 수 있습니다."
+   ]
+  ]
+ },
+ {
+  "name": "초대장과 집 열쇠",
+  "key": "nobles",
+  "short": "네 저택",
+  "cover": 438,
+  "about": "은빛 언덕에는 폰 크레스트, 로즈, 드 베르 가문의 저택이 있어요. 직접 살 집을 찾는다면 손님방과 발코니가 있는 해풍 저택을 알아보세요.",
+  "cards": [
+   [
+    437,
+    "폰 크레스트 저택",
+    "발레리아와 시온 자매가 지내는 변경백가의 관저입니다. 집사에게 용건을 밝히고 연무장을 둘러보세요."
+   ],
+   [
+    438,
+    "로즈 백작 저택",
+    "장미 정원과 응접실이 있는 사교의 중심지입니다. 오렐리아와 사촌 엠버가 다과 자리에서 자주 맞섭니다."
+   ],
+   [
+    439,
+    "드 베르 구 저택",
+    "줄리아와 노아가 지키는 오래된 집입니다. 낡은 서고와 빈 진열장에 한때의 명성이 남아 있어요."
+   ],
+   [
+    449,
+    "해풍 저택",
+    "세 귀족의 저택과 별개로 직접 살 수 있는 집입니다. 계약을 맺고 사용인을 고용하거나 객실에 손님을 맞으세요."
+   ]
+  ]
+ },
+ {
+  "name": "성문 밖 탐사로",
+  "key": "wilds",
+  "short": "성문 밖",
+  "cover": 323,
+  "about": "약초와 산열매를 찾는 날은 북쪽 숲으로, 철광석과 보석을 찾는 날은 3번 갱도로 가세요. 정글과 광산에서 북쪽으로 난 길은 옛 제련소 앞에서 만나요.",
+  "cards": [
+   [
+    325,
+    "북문 바깥 가로수길",
+    "성벽을 등지고 나서면 숲과 광산으로 갈 길을 고르게 됩니다. 돌아오기 전에 동행과 장비를 확인하세요."
+   ],
+   [
+    323,
+    "북쪽 숲",
+    "발밑에는 약초와 버섯, 나무에는 산열매가 있습니다. 봄에 꽃을 딴 뒤에는 등급도 살펴보세요."
+   ],
+   [
+    311,
+    "에메랄드 정글",
+    "북쪽 숲 깊은 곳의 습지입니다. 희귀한 독초와 마수의 흔적을 찾으려면 카린에게 길을 물어보세요."
+   ],
+   [
+    310,
+    "북부 광산 3번 갱도",
+    "채굴반장 한나가 지키는 광산입니다. 철광석부터 은과 금, 빛나는 보석까지 광맥마다 다른 광물이 나옵니다."
+   ],
+   [
+    312,
+    "고대 유적 · 옛 제련소",
+    "광산과 정글의 북쪽 길이 만나는 곳입니다. 봉인문에서 탐사 조건을 확인하고 잔해 속 마나결정과 고대핵을 찾아보세요."
+   ]
+  ]
+ }
+];
 const topics={
+ districts:['브론즈 헤이븐의 길','시장의 종탑을 지나 바다로, 북문을 넘어 숲으로.<br>발길 닿는 곳의 풍경과 할 일을 살펴보세요.','구역 안내'],
  cast:['항구의 사람들','청동종이 울리면, 항구의 하루가 시작됩니다.<br>시장의 첫 손님부터 뒷골목의 괴도까지 만나 보세요.','인물 도감'],
  town:['거리에서 만난 이웃','매일 마주치는 열세 가지 얼굴.<br>골목과 가게, 저택을 오가는 주민들을 만나 보세요.','주민 도감'],
  festival:['축제의 밤','계절의 마지막 날, 특별한 순간을 함께한 사람들.<br>봄의 화관에서 겨울의 소원별까지, 네 번의 밤을 펼쳐 보세요.','축제 화보'],
@@ -53,11 +246,11 @@ const optionMarkup=(c,x,n)=>buckets(c,x).map(([title,lo,hi])=>{
 }).join('');
 function pageCover(){
  const seasonal=route==='festival',w=wear[season+4].id;
- const scene=seasonal?w:({guide:'workshop',town:'spring'})[route];
+ const scene=seasonal?w:({guide:'workshop',districts:'gate',town:'spring'})[route];
  const heroes=seasonal?[
  ['aw-2','be-2','aa-5'],['ah-2','aq-2','af-2'],['af-2','ak-2','ag-2'],['an-2','ap-2','ae-2']
  ][season].map(k=>w+'/ch-'+k):route==='town'?['town/ch-m7-1','town/ch-m10-1','town/ch-m8-1']:
- route==='guide'?['spring/ch-ab-2','spring/ch-ac-2','spring/ch-aa-2']:['spring/ch-ac-2','spring/ch-ak-2','bloom/ch-aa-5'];
+ route==='districts'?['spring/ch-aw-2','spring/ch-aq-2','spring/ch-ay-2']:route==='guide'?['spring/ch-ab-2','spring/ch-ac-2','spring/ch-aa-2']:['spring/ch-ac-2','spring/ch-ak-2','bloom/ch-aa-5'];
  if(scene)$('#hero').style.setProperty('--back','url("port/'+scene+'.webp")');else $('#hero').style.removeProperty('--back');
  ['left','right','front'].forEach((side,j)=>{const img=$('.cast-art .'+side),path='art/'+heroes[j]+'.webp';if(img.getAttribute('src')!==path)img.src=path});
 }
@@ -108,20 +301,21 @@ function renderGrid(){
  }
 }
 function filterChange(){pageCover();writeControls();renderGrid()}
-function setPage(page,reset=true){
+function setPage(page,reset=true,area){
  const changed=route!==page;
  route=page;
  if(changed||reset){group=-1;query.value='';chosen=2;townPose=1;fest=false}
- const guide=page==='guide';
+ const guide=page==='guide',atlas=page==='districts';
  document.title=topics[page][2]+' · 브론즈 헤이븐';
  for(const el of document.querySelectorAll('.bar a:not(.brand)')){if(el.hash==='#'+page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
  $('#heading').textContent=topics[page][0];$('#lead').innerHTML=topics[page][1];$('#count').textContent=pins.size;
  $('#hero').dataset.page=page;
- if(guide)pageCover();
- $('#facts').innerHTML=({town:'<span><b>13</b> 주민</span><i></i><span><b>151</b> 표정과 상황</span>',festival:'<span><b>36</b> 인물</span><i></i><span><b>144</b> 축제 장면</span>',guide:'<span><b>2</b> 시작</span><i></i><span><b>2</b> 전공</span><i></i><span><b>4</b> 계절</span>'})[page]||'<span><b>36</b> 주요 인물</span><i></i><span><b>8</b> 공개 의상</span><i></i><span><b>4</b> 축제</span>';
- $('#filters').hidden=cards.hidden=$('#festivalNote').hidden=guide;
+ if(guide||atlas)pageCover();
+ $('#facts').innerHTML=({districts:'<span><b>5</b> 구역</span><i></i><span><b>29</b> 장소</span>',town:'<span><b>13</b> 주민</span><i></i><span><b>151</b> 표정과 상황</span>',festival:'<span><b>36</b> 인물</span><i></i><span><b>144</b> 축제 장면</span>',guide:'<span><b>2</b> 시작</span><i></i><span><b>2</b> 전공</span><i></i><span><b>4</b> 계절</span>'})[page]||'<span><b>36</b> 주요 인물</span><i></i><span><b>8</b> 공개 의상</span><i></i><span><b>4</b> 축제</span>';
+ $('#filters').hidden=cards.hidden=$('#festivalNote').hidden=guide||atlas;
+ $('#atlasBody').hidden=!atlas;
  $('#guideBody').hidden=!guide;
- if(guide)showGuide();else filterChange();
+ if(atlas)showAtlas(area);else if(guide)showGuide();else filterChange();
 }
 function openPerson(c,x,n,compare=false){
  if(!c)return;
@@ -206,7 +400,7 @@ function parseHash(){
   const next=Object.hasOwn(topics,term)?term:'cast';
   if(closing&&route===next)return;
   if(next==='festival'&&f){let sel=wear.findIndex(t=>t.id===f);if(sel>=4)season=sel-4}
-  setPage(next);
+  setPage(next,true,f);
   window.scrollTo({top:0})
  }
 }
@@ -229,10 +423,24 @@ const tour=[
 function shotFigure([key,title,words]){
  return '<figure><button data-photo="play/'+key+'.jpg" aria-label="'+title+' 화면 확대"><img loading="lazy" src="play/'+key+'.jpg" alt="'+title+' 게임 화면">'+icon('expand')+'</button><figcaption><strong>'+title+'</strong><p>'+words+'</p></figcaption></figure>'
 }
+const townView=i=>'places/place-'+i+'.webp';
+const spotCard=([id,title,words])=>{
+ const img=townView(id);
+ return '<figure><button type="button" data-photo="'+img+'" aria-label="'+title+' 풍경 확대"><img src="'+img+'" alt="'+title+'" loading="lazy" decoding="async">'+icon('expand')+'</button><figcaption><h4>'+title+'</h4><p>'+words+'</p></figcaption></figure>'
+};
+function showAtlas(key){
+ const chosen=districts.find(z=>z.key===key),link=(label,url,on)=>'<a href="#districts'+url+'"'+(on?' aria-current="location"':'')+'>'+label+'</a>';
+ const nav='<nav class="compass" aria-label="구역 선택">'+link('전체','',!chosen)+districts.map(z=>link(z.short,'/'+z.key,z===chosen)).join('')+'</nav>';
+ $('#atlasBody').innerHTML=nav+(chosen?[chosen]:districts).map(z=>'<section class="atlas-chapter" id="place-'+z.key+'"><h2>'+z.name+'</h2><p>'+z.about+'</p><div class="scenery">'+z.cards.map(spotCard).join('')+'</div></section>').join('')+
+ '<div class="atlas-next"><a class="primary" href="'+(chosen?'#districts':'#guide')+'">'+(chosen?'다른 구역 둘러보기':'플레이 안내 보기')+icon('arrow')+'</a></div>'
+}
+function glimpse(){
+ return '<h2>도시와 성문 밖의 다섯 구역</h2><div class="district-links">'+districts.map(z=>'<a href="#districts/'+z.key+'"><img loading="lazy" alt="'+z.cards.find(r=>r[0]===z.cover)[1]+'" src="'+townView(z.cover)+'"><div><h3>'+z.name+icon('arrow')+'</h3><p>'+z.about+'</p></div></a>').join('')+'</div><a href="#districts" class="primary">장소 29곳 모두 보기 '+icon('arrow')+'</a>'
+}
 function showGuide(){
  if($('#guideBody').childElementCount)return;
  $('#guideBody').innerHTML='<h2>어디서 시작할까요?</h2><div class="beginnings">'+startStories.map(([title,line],i)=>'<article><span>0'+(i+1)+'</span><h3>'+title+'</h3><p>'+line+'</p></article>').join('')+
- '</div><h2>3D로 걷고, 대화로 이어 가요</h2><p>직접 만든 물건이나 수집한 재료는 장부에 기록됩니다. 다음 메시지를 보내면 그동안의 행동이 대화로 이어져요. 생선 한 마리를 팔 때도 누구에게 얼마에 팔지 직접 흥정할 수 있어요.</p><div class="tour">'+tour.map(shotFigure).join('')+'</div>'+
+ '</div>'+glimpse()+'<h2>3D로 걷고, 대화로 이어 가요</h2><p>직접 만든 물건이나 수집한 재료는 장부에 기록됩니다. 다음 메시지를 보내면 그동안의 행동이 대화로 이어져요. 생선 한 마리를 팔 때도 누구에게 얼마에 팔지 직접 흥정할 수 있어요.</p><div class="tour">'+tour.map(shotFigure).join('')+'</div>'+
  '<h2>집으로 돌아오면</h2><p>함께 사는 동료와 청소하고, 주방에서 음식을 준비하고, 마주 앉아 식사해 보세요.</p><div class="tour chores">'+kitchen.map(shotFigure).join('')+'</div>'+
  '<h2>계절마다 15일, 마지막 날엔 축제</h2><p>수확제에는 화살 세 발로 실력을 겨루고, 별빛축제에는 심사위원으로 참가하세요. 사진을 누르면 실제 축제 현장을 크게 볼 수 있어요.</p><div class="tour festivals">'+festivals.map(([f,place,words],i)=>shotFigure([wear[i+4].id,ordinary[i]+'　·　'+f,words])).join('')+
  '</div><a class="primary" href="#festival">축제 화보 보기 '+icon('arrow')+'</a><div class="note">'+
