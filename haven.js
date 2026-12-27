@@ -5,22 +5,6 @@ const $=s=>document.querySelector(s);
 const icon=(name,extra='')=>'<svg aria-hidden="true" class="'+extra+'"><use href="#'+name+'"/></svg>';
 const clean=x=>String(x).normalize('NFC').toLowerCase().replace(/[\s·.!_-]/g,'');
 const all=cast.concat(extras),book=new Map(all.map(c=>[c.id,c]));
-const daily={
- m1:['마르타 빵집 · 시장','아침 일찍 마르타 빵집에서 식사합니다. 오전 10시부터 청동종 시장을 둘러보고 오후 4시면 빵집으로 돌아와요.'],
- m2:['북문 · 북쪽 숲 · 길드','새벽엔 북문 성벽 광장에, 아침 8시부터는 북쪽 숲에 있어요. 오후 4시쯤 모험가 길드에 들렀다가 저녁은 붉은 멧돼지 주점에서 먹습니다.'],
- m3:['물안개 학구 · 시장','학구를 돌며 책을 배달합니다. 정오에는 마르타 빵집에서 점심을 먹고, 오후 5시가 지나면 청동종 시장으로 향해요.'],
- m4:['시장 · 광산 · 부두','아침엔 청동종 시장에서 재료를 살핍니다. 오전 11시에 북부 광산으로, 오후 3시에 황동 부두로 옮겨 다니다 저녁 6시엔 주점에서 쉽니다.'],
- m5:['시내 다섯 구역','청동종 시장과 황동 부두, 은빛 언덕, 물안개 학구, 북문 성벽 광장으로 편지를 나릅니다. 날짜와 시간에 따라 배달 순서가 달라져요.'],
- m6:['크레스트 · 드 베르 저택','폰 크레스트 저택과 드 베르 구 저택에서 회색 작업복을 입고 청소와 식사 준비를 맡아요.'],
- m7:['은빛 언덕의 세 저택','폰 크레스트, 로즈, 드 베르 가문의 저택에서 손님을 안내하고 집안일을 살핍니다.'],
- m8:['로즈 백작 저택','은빛 언덕 로즈 백작 저택의 접객 담당이에요. 남색 앞치마 차림으로 응접실과 다과 자리를 준비합니다.'],
- m9:['은빛 신전','은빛 언덕의 신전에서 예배를 안내합니다. 곤란한 일을 겪은 사람을 도울 물품을 찾기도 해요.'],
- m10:['북문 성벽 광장','북문을 지키며 도시를 드나드는 사람들을 확인합니다. 성문 양쪽 초소를 살펴보세요.'],
- m11:['은빛 기사단 본부','은빛 언덕의 기사단 본부에서 당직을 섭니다. 훈련에도 끄떡없는 튼튼한 보급품을 눈여겨봐요.'],
- m12:['뒷골목 · 시장 · 북문','뒷골목 천막에서 지냅니다. 오전 10시에는 청동종 시장에서, 정오부터 오후 2시까지는 북문에서 빵과 동전을 구해요.'],
- m13:['뒷골목 · 주점','낮에는 등불방에서 쉬고 오후 3시에 붉은 멧돼지 주점에서 늦은 식사를 합니다. 오후 5시부터 새벽까지 뒷골목 등불 아래에서 손님을 기다려요.']
-};
-for(const c of extras)[c.place,c.bio]=daily[c.id];
 const privateBook=c=>!c.poses||[1,2,3,6,8,12,13].includes(Number(c.id.slice(1)))?'<a class="lt-room" href="https://lunatalk.chat/character/detail/76611#charDescriptionHost" target="_blank" rel="noopener noreferrer">루나톡 작품 소개 · 19+ 인물 도감 ↗</a>':'';
 const isTown=c=>!!c.poses;
 const wardrobes=(c,x)=>isTown(c)?{id:'town',name:'주민 기본복',label:'주민',scenes:c.poses}:wear[x];
@@ -90,7 +74,7 @@ function writeControls(){
  if(!mine&&!album){
   form.innerHTML=optionMarkup(town?extras[0]:cast[0],x,poseIndex());
  }
- query.placeholder=town?'주민 이름, 활동지 검색':'이름, 직업, 장소, 선물 검색';
+ query.placeholder=town?'주민 이름 검색':'이름, 직업, 장소, 선물 검색';
  query.setAttribute('aria-label',query.placeholder);
  const note=$('#festivalNote');note.innerHTML='';
  if(album){
@@ -101,10 +85,10 @@ function writeControls(){
 }
 function card(c,i,n){
  const one=isTown(c),wide=!one&&n===25&&i>3,full=!one&&n===1,srcName=describe(c,i,n);
- const sub=one?c.place:wide?wear[i].scenes[24]:c.role;
+ const sub=one?'':wide?wear[i].scenes[24]:c.role;
  return '<article class="card" style="--tone:'+(c.colour||'#5d8892')+'"><a class="card-main" href="'+ref(c,i,n)+'" aria-label="'+srcName+' 보기">'+
  '<span class="paint '+(wide?'cg':full?'whole':'')+'"><img loading="lazy" decoding="async" alt="'+srcName+'" src="'+src(c,i,n)+'"></span>'+
- '<span class="card-info"><b>'+c.name+'</b><small>'+sub+'</small></span></a>'+pin(c)+'</article>'
+ '<span class="card-info"><b>'+c.name+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></a>'+pin(c)+'</article>'
 }
 function renderGrid(){
  const needle=clean(query.value),town=route==='town',mine=route==='saved',x=wardrobeIndex(),pose=poseIndex();
@@ -155,7 +139,7 @@ function drawProfile(first=false){
  const deck=found.some(o=>o.id===c.id)?found:town?extras:cast;
  const item=deck.indexOf(c)+1;
  const sc=folio.scrollTop;
- const meta=town?'<p class="intro-line">'+c.bio+'</p>':
+ const meta=town?'':
    '<p class="intro-line">'+c.bio+'</p><dl class="stats"><div><dt>활동지</dt><dd>'+c.place+'</dd></div><div><dt>생일</dt><dd>'+c.birth+'</dd></div><div><dt>특기</dt><dd>'+c.skill+' · '+c.post+'</dd></div><div><dt>선물</dt><dd>'+c.gift.join(' · ')+'</dd></div></dl>';
  const costume=town?'':'<div class="subhead"><b>의상</b><button data-compare aria-pressed="'+compare+'">'+icon(compare?'book':'grid')+(compare?'한 벌씩 보기':'8벌 한눈에')+'</button></div><div class="outfits">'+wear.map((o,j)=>mtab('wardrobe',j,j<4?o.label:o.label,j===x&&!compare)).join('')+'</div>';
  const choices='<div class="subhead"><b>표정과 상황</b><span>'+n+' / '+w.scenes.length+'</span></div><div class="scene-controls"><button data-step="-1" aria-label="이전 장면">'+icon('next','leftward')+'</button><select aria-label="장면 선택" id="scene">'+optionMarkup(c,x,n)+'</select><button data-step="1" aria-label="다음 장면">'+icon('next')+'</button></div>';
@@ -163,9 +147,9 @@ function drawProfile(first=false){
  folio.className=compare?'compare':'';
  folio.innerHTML='<div class="panel-nav"><button aria-label="이전 인물" data-person="-1">'+icon('next','leftward')+'</button><span>'+(town?'주민':'인물')+' '+String(item).padStart(2,'0')+' / '+deck.length+'</span><button aria-label="다음 인물" data-person="1">'+icon('next')+'</button><button class="close" data-close aria-label="닫기">'+icon('close')+'</button></div>'+
  '<div class="layout">'+(compare?comparison(c):large)+
- '<div class="details"><div class="meta">'+(town?'거리의 주민':groups[c.group])+'　·　'+c.id.toUpperCase()+'</div>'+
+ '<div class="details">'+(town?'':'<div class="meta">'+groups[c.group]+'　·　'+c.id.toUpperCase()+'</div>')+
  '<div class="profile-name"><h2>'+c.name+'</h2>'+pin(c)+'<button aria-label="이 장면 링크 복사" data-share title="이 장면 링크 복사">'+icon('link')+'</button></div><small aria-live="polite" class="notice"></small>'+(town?'':'<span class="position">'+c.role+'</span>')+
- '<div class="profile-details">'+meta+privateBook(c)+'</div><div class="closet">'+costume+(compare?'':choices)+'</div></div></div>';
+ (town?'':'<div class="profile-details">'+meta+privateBook(c)+'</div>')+'<div class="closet">'+costume+(compare?'':choices)+'</div>'+(town?privateBook(c):'')+'</div></div>';
  if(first){folio.querySelector('[data-close]').focus({preventScroll:true});folio.scrollTop=0}
  else{folio.scrollTop=sc}
  refreshLink();
