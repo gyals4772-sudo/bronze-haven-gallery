@@ -10,10 +10,11 @@ const hasInner=c=>!isTown(c)||!!c.inner;
 const wardrobes=(c,x)=>isTown(c)?(x===8&&c.inner?{id:'inner',name:'주민 실내복 · 속옷',label:'속옷',scenes:c.poses}:{id:'town',name:'주민 기본복',label:'주민',scenes:c.poses}):(wear[x]||wear[0]);
 const poseFor=(c,x,n)=>{const m=wardrobes(c,x).scenes.length;return n>=1&&n<=m?n:(isTown(c)||x===8?1:2)};
 const src=(c,x,n)=>'art/'+wardrobes(c,x).id+'/ch-'+c.id+'-'+poseFor(c,x,n)+'.webp';
+const sameExpression=(c,old,n,x)=>{const label=wardrobes(c,old).scenes[n-1],match=wardrobes(c,x).scenes.indexOf(label);return match<0?(isTown(c)||x===8?1:2):match+1};
 const ref=(c,x,n)=>'#'+c.id+'/'+wardrobes(c,x).id+'/'+poseFor(c,x,n);
 const pinsKey='bronze-haven.favourites.1';
 const readPins=()=>{try{const v=JSON.parse(localStorage.getItem(pinsKey));if(Array.isArray(v))return v.filter(id=>book.has(id))}catch{}return []};
-let pins=new Set(readPins()),route='cast',season=0,fest=false,chosen=2,townPose=1,innerPose=1,group=-1,found=[],detail=null,comeBack=null,viewer=null;
+let pins=new Set(readPins()),route='cast',season=0,fest=false,inside=false,chosen=2,townPose=1,innerPose=1,group=-1,found=[],detail=null,comeBack=null,viewer=null;
 const query=$('#query'),cards=$('#cards'),folio=$('#folio'),glass=$('#viewer'),form=$('#pose'),results=$('#results');
 const seasonIcons=[
  '<path d="M12 9C5 1 3 12 9 13c-8 4 1 12 3 4 3 8 11 0 3-4 7-2 4-12-3-4Z"/><path d="M9 6C8 0 16 0 15 6M12 11v2"/>',
@@ -214,11 +215,11 @@ const districts=[
  }
 ];
 const topics={
+ world:['청동의 안식처','두 물길이 바다와 만나는 발렌시아의 북쪽 항구.<br>도시의 역사와 물가, 전투의 기준을 살펴보세요.','세계관'],
  districts:['브론즈 헤이븐의 길','시장의 종탑을 지나 바다로, 북문을 넘어 숲으로.<br>발길 닿는 곳의 풍경과 할 일을 살펴보세요.','구역 안내'],
  cast:['항구의 사람들','청동종이 울리면, 항구의 하루가 시작됩니다.<br>시장의 첫 손님부터 뒷골목의 괴도까지 만나 보세요.','인물 도감'],
  town:['거리에서 만난 이웃','매일 마주치는 열세 가지 얼굴.<br>골목과 가게, 저택을 오가는 주민들을 만나 보세요.','주민 도감'],
  festival:['축제의 밤','계절의 마지막 날, 특별한 순간을 함께한 사람들.<br>봄의 화관에서 겨울의 소원별까지, 네 번의 밤을 펼쳐 보세요.','축제 화보'],
- inner:['실내복 · 속옷 도감','주요 인물 36명과 주민 7명의 실내복·속옷 표정을 모았습니다.<br>인물을 눌러 표정과 교감 장면을 살펴보세요.','속옷 도감'],
  saved:['다시 만나고 싶은 사람','책갈피를 꽂아 둔 인물을 한곳에 모았어요.<br>이 브라우저에만 저장돼요.','내 책갈피'],
  guide:['항구에서의 첫날','가게 문을 열까요, 북문을 나서 볼까요?<br>여행자와 공방주, 두 가지 시작과 축제를 소개해요.','플레이 안내']
 };
@@ -234,8 +235,8 @@ function savePins(c){
  for(const b of document.querySelectorAll('[data-mark="'+c.id+'"]'))b.setAttribute('aria-pressed',pins.has(c.id));
  if(route==='saved')renderGrid()
 }
-const wardrobeIndex=()=>route==='inner'?8:season+(fest||route==='festival'?4:0);
-const poseIndex=()=>route==='festival'?25:route==='town'?townPose:route==='inner'?innerPose:chosen;
+const wardrobeIndex=()=>inside?8:season+(fest||route==='festival'?4:0);
+const poseIndex=()=>route==='festival'?25:inside?innerPose:route==='town'?townPose:chosen;
 function buckets(c,x){
  const a=wardrobes(c,x).scenes;
  if(isTown(c))return [['표정',1,10],['교감',11,a.length]].filter(v=>v[2]>=v[1]);
@@ -248,25 +249,28 @@ const optionMarkup=(c,x,n)=>buckets(c,x).map(([title,lo,hi])=>{
 }).join('');
 function pageCover(){
  const seasonal=route==='festival',w=wear[season+4].id;
- const scene=seasonal?w:({guide:'workshop',districts:'gate',town:'spring',inner:'harbour'})[route];
+ const scene=seasonal?w:({guide:'workshop',districts:'gate',town:'spring',world:'gate'})[route];
  const heroes=seasonal?[
  ['aw-2','be-2','aa-5'],['ah-2','aq-2','af-2'],['af-2','ak-2','ag-2'],['an-2','ap-2','ae-2']
  ][season].map(k=>w+'/ch-'+k):route==='town'?['town/ch-m7-1','town/ch-m10-1','town/ch-m8-1']:
- route==='inner'?['inner/ch-ak-1','inner/ch-ap-1','inner/ch-aa-1']:
+ route==='world'?['spring/ch-an-2','spring/ch-as-2','spring/ch-ak-2']:
  route==='districts'?['spring/ch-aw-2','spring/ch-aq-2','spring/ch-ay-2']:route==='guide'?['spring/ch-ab-2','spring/ch-ac-2','spring/ch-aa-2']:['spring/ch-ac-2','spring/ch-ak-2','bloom/ch-aa-5'];
  if(scene)$('#hero').style.setProperty('--back','url("port/'+scene+'.webp")');else $('#hero').style.removeProperty('--back');
  ['left','right','front'].forEach((side,j)=>{const img=$('.cast-art .'+side),path='art/'+heroes[j]+'.webp';if(img.getAttribute('src')!==path)img.src=path});
 }
 function writeControls(){
- const town=route==='town',album=route==='festival',inner=route==='inner',mine=route==='saved',x=wardrobeIndex();
+ const town=route==='town',album=route==='festival',inner=inside,mine=route==='saved',x=wardrobeIndex();
  $('#caption').textContent=topics[route][2];
  $('#collection').hidden=town||mine;
  const tabs=inner?['전체',...groups,'주민(7명)']:['전체',...groups];
  $('#collection').innerHTML=tabs.map((l,j)=>mtab('group',j-1,l,group===j-1)).join('');
  $('#season').hidden=town||inner;
  $('#season').innerHTML=ordinary.map((l,j)=>mtab('time',j,album?wear[j+4].label:l,season===j,seasonIcons[j])).join('');
- $('#variant').hidden=town||album||inner;
- $('#variant').innerHTML=['일상복','축제복'].map((l,j)=>mtab('clothes',j,l,!!j===fest)).join('');
+ $('#variant').hidden=album;
+ $('#display').classList.toggle('no-season',town||inner);
+ const outfits=town?[[0,'기본복']]:[[0,'일상복'],[1,'축제복']];
+ if(!mine)outfits.push([2,'속옷']);
+ $('#variant').innerHTML=outfits.map(([j,l])=>mtab('clothes',j,l,j===(inside?2:Number(fest)))).join('');
  $('.form').hidden=album||mine;
  if(!mine&&!album){
   const sample=town||(inner&&group===groups.length)?extras[0]:cast[0];
@@ -289,15 +293,15 @@ function card(c,i,n){
  '<span class="card-info"><b>'+c.name+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></a>'+pin(c)+'</article>'
 }
 const neighbourPose={1:2,2:3,3:10,4:9,6:1,10:6,11:11,12:4,13:7,17:12,18:13};
-const innerScene=(c,n)=>isTown(c)&&group!==groups.length?neighbourPose[n]||0:n;
+const innerScene=(c,n)=>isTown(c)&&route!=='town'&&group!==groups.length?neighbourPose[n]||0:n;
 function renderGrid(){
- const needle=clean(query.value),town=route==='town',inner=route==='inner',mine=route==='saved',x=wardrobeIndex(),pose=poseIndex();
+ const needle=clean(query.value),town=route==='town',inner=inside,mine=route==='saved',x=wardrobeIndex(),pose=poseIndex();
  const innerTown=extras.filter(e=>e.inner);
- const source=town?extras:inner?(group===groups.length?innerTown:group>=0?cast:cast.concat(innerTown)):mine?[...pins].map(t=>book.get(t)):cast;
+ const source=town?(inner?innerTown:extras):inner?(group===groups.length?innerTown:group>=0?cast:cast.concat(innerTown)):mine?[...pins].map(t=>book.get(t)):cast;
  found=source.filter(c=>{
   if(!mine&&!town&&group>=0&&group<groups.length&&group!==c.group)return false;
   if(inner&&!innerScene(c,pose))return false;
-  if(town&&c.poses.length<townPose)return false;
+  if(town&&c.poses.length<pose)return false;
   return !needle||[c.id,c.name,groups[c.group],c.role,c.place,c.skill,c.post,c.birth,...c.alias||[],...c.gift||[]].filter(Boolean).some(t=>clean(t).includes(needle))
  });
  results.textContent=found.length+(town?'종':'명');
@@ -312,18 +316,20 @@ function renderGrid(){
 function filterChange(){pageCover();writeControls();renderGrid()}
 function setPage(page,reset=true,area){
  const changed=route!==page;
- route=page;
+ route=page;inside=(page==='cast'||page==='town')&&area==='inner';
  if(changed||reset){group=-1;query.value='';chosen=2;townPose=1;innerPose=1;fest=false}
- const guide=page==='guide',atlas=page==='districts';
+ const guide=page==='guide',atlas=page==='districts',world=page==='world',reading=guide||atlas||world;
  document.title=topics[page][2]+' · 브론즈 헤이븐';
  for(const el of document.querySelectorAll('.bar a:not(.brand)')){if(el.hash==='#'+page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
  $('#heading').textContent=topics[page][0];$('#lead').innerHTML=topics[page][1];$('#count').textContent=pins.size;
  $('#hero').dataset.page=page;
- if(guide||atlas)pageCover();
- $('#facts').innerHTML=({districts:'<span><b>5</b> 구역</span><i></i><span><b>29</b> 장소</span>',town:'<span><b>13</b> 주민</span><i></i><span><b>151</b> 표정과 상황</span>',festival:'<span><b>36</b> 인물</span><i></i><span><b>144</b> 축제 장면</span>',inner:'<span><b>36</b> 주요 인물</span><i></i><span><b>7</b> 주민</span><i></i><span><b>811</b> 속옷 장면</span>',guide:'<span><b>2</b> 시작</span><i></i><span><b>2</b> 전공</span><i></i><span><b>4</b> 계절</span>'})[page]||'<span><b>36</b> 주요 인물</span><i></i><span><b>9</b> 공개 의상</span><i></i><span><b>4</b> 축제</span>';
- $('#filters').hidden=cards.hidden=$('#festivalNote').hidden=guide||atlas;
+ if(reading)pageCover();
+ $('#facts').innerHTML=({districts:'<span><b>5</b> 구역</span><i></i><span><b>29</b> 장소</span>',town:'<span><b>13</b> 주민</span><i></i><span><b>151</b> 표정과 상황</span>',festival:'<span><b>36</b> 인물</span><i></i><span><b>144</b> 축제 장면</span>',world:'<span><b>3</b> 귀족 가문</span><i></i><span><b>4</b> 계절</span><i></i><span><b>9</b> 전투 단계</span>',guide:'<span><b>2</b> 시작</span><i></i><span><b>2</b> 전공</span><i></i><span><b>4</b> 계절</span>'})[page]||'<span><b>36</b> 주요 인물</span><i></i><span><b>9</b> 공개 의상</span><i></i><span><b>4</b> 축제</span>';
+ $('#filters').hidden=cards.hidden=$('#festivalNote').hidden=reading;
  $('#atlasBody').hidden=!atlas;
  $('#guideBody').hidden=!guide;
+ $('#worldBody').hidden=!world;
+ if(world){found=cast.slice();window.HavenBook.showWorld(area);return}
  if(atlas)showAtlas(area);else if(guide)showGuide();else filterChange();
 }
 function openPerson(c,x,n,compare=false){
@@ -353,7 +359,7 @@ function drawProfile(first=false){
  '<div class="details">'+(town?'':'<div class="meta">'+groups[c.group]+'　·　'+c.id.toUpperCase()+'</div>')+
  '<div class="profile-name"><h2>'+c.name+'</h2>'+pin(c)+'<button aria-label="이 장면 링크 복사" data-share title="이 장면 링크 복사">'+icon('link')+'</button></div><small aria-live="polite" class="notice"></small>'+(town?'':'<span class="position">'+c.role+'</span>')+
  (town?'':'<div class="profile-details">'+meta+'</div>')+'<div class="closet">'+costume+(compare?'':choices)+
- (hasInner(c)&&!compare&&window.HavenCollection?HavenCollection.controls(town):'')+'</div></div></div>';
+ '</div></div></div>';
  if(first){folio.querySelector('[data-close]').focus({preventScroll:true});folio.scrollTop=0}
  else{folio.scrollTop=sc}
  refreshLink();
@@ -373,7 +379,6 @@ function move(d){
  detail.n=(n-1+d+m)%m+1;drawProfile();if(glass.open)zoomScene();
 }
 function leave(){
- window.HavenCollection?.close();
  if(glass.open)glass.close();
  if(folio.open)folio.close();
  document.body.classList.remove('locked');detail=null;
@@ -382,7 +387,7 @@ function leave(){
 }
 function back(){
  if(history.state?.popup){history.back();return}
- leave();history.replaceState(null,'','#'+route)
+ leave();history.replaceState(null,'','#'+route+(inside?'/inner':''))
 }
 function zoomScene(){
  const {c,x,n}=detail;
@@ -397,14 +402,15 @@ function imageBox(url,title,cycle=false){
 }
 function parseHash(){
  let [term='',f,ns]=location.hash.slice(1).split('/');
+ if(term==='inner'){term='cast';f='inner';history.replaceState(null,'','#cast/inner')}
  let c=book.get(term);
  if(c){
   let x=f==='inner'?(hasInner(c)?8:0):Math.max(0,wear.findIndex(t=>t.id===f)),n=Number(ns)||(isTown(c)||x===8?1:2);
   n=Number.isInteger(n)&&n>=1?poseFor(c,x,n):1;
   if(!history.state?.popup||!found.length){
-    setPage(x===8?'inner':isTown(c)?'town':n===25&&x>3&&x<8?'festival':'cast',true);
+    setPage(isTown(c)?'town':n===25&&x>3&&x<8?'festival':'cast',true,x===8?'inner':'');
     if(x<8){season=x%4;fest=x>=4}
-    chosen=isTown(c)||x===8?2:n;townPose=isTown(c)&&x!==8?n:1;if(x===8&&isTown(c))group=groups.length;innerPose=x===8?n:1;filterChange();
+    chosen=isTown(c)||x===8?2:n;townPose=isTown(c)&&x!==8?n:1;innerPose=x===8?n:1;filterChange();
   }
   openPerson(c,x,n);
  }else{
@@ -453,12 +459,12 @@ function glimpse(){
 function showGuide(){
  if($('#guideBody').childElementCount)return;
  $('#guideBody').innerHTML='<h2>어디서 시작할까요?</h2><div class="beginnings">'+startStories.map(([title,line],i)=>'<article><span>0'+(i+1)+'</span><h3>'+title+'</h3><p>'+line+'</p></article>').join('')+
- '</div>'+glimpse()+'<h2>3D로 걷고, 대화로 이어 가요</h2><p>직접 만든 물건이나 수집한 재료는 장부에 기록됩니다. 다음 메시지를 보내면 그동안의 행동이 대화로 이어져요. 생선 한 마리를 팔 때도 누구에게 얼마에 팔지 직접 흥정할 수 있어요.</p><div class="tour">'+tour.map(shotFigure).join('')+'</div>'+
+ '</div><nav class="compass hb-menu" aria-label="세계관 바로가기"><a href="#world">도시와 가문</a><a href="#world/money">페니와 물가</a><a href="#world/power">전투력</a><a href="#world/calendar">사계절과 축제</a></nav>'+glimpse()+'<h2>3D로 걷고, 대화로 이어 가요</h2><p>직접 만든 물건이나 수집한 재료는 장부에 기록됩니다. 다음 메시지를 보내면 그동안의 행동이 대화로 이어져요. 생선 한 마리를 팔 때도 누구에게 얼마에 팔지 직접 흥정할 수 있어요.</p><div class="tour">'+tour.map(shotFigure).join('')+'</div>'+
  '<h2>집으로 돌아오면</h2><p>함께 사는 동료와 청소하고, 주방에서 음식을 준비하고, 마주 앉아 식사해 보세요.</p><div class="tour chores">'+kitchen.map(shotFigure).join('')+'</div>'+
  '<h2>계절마다 15일, 마지막 날엔 축제</h2><p>수확제에는 화살 세 발로 실력을 겨루고, 별빛축제에는 심사위원으로 참가하세요. 사진을 누르면 실제 축제 현장을 크게 볼 수 있어요.</p><div class="tour festivals">'+festivals.map(([f,place,words],i)=>shotFigure([wear[i+4].id,ordinary[i]+'　·　'+f,words])).join('')+
  '</div><a class="primary" href="#festival">축제 화보 보기 '+icon('arrow')+'</a><div class="note">'+
- '<h2>얼굴과 이름이 궁금할 때</h2><p>주요 인물은 계절별 일상복 4종과 축제복 4종, 실내복 1종을 입습니다. 아홉 벌을 한 화면에서 비교할 수 있어요. 실내복은 대표 표정으로 보여 드려요. 바다축제 의상은 수영복입니다. 주민 13명 중 7명도 실내복 장면이 있어요.</p>'+
- '<a class="primary" href="#cast">인물 도감으로 '+icon('arrow')+'</a> <a class="primary" href="#inner">실내복 장면 보기</a></div>'
+ '<h2>얼굴과 이름이 궁금할 때</h2><p>주요 인물은 계절별 일상복 4종과 축제복 4종, 실내복 1종을 입습니다. 아홉 벌을 한 화면에서 비교할 수 있어요. 인물 도감에서 속옷을 선택하면 주요 인물 36명과 주민 7명의 표정과 교감 장면 811장을 볼 수 있어요. 바다축제 의상은 수영복입니다.</p>'+
+ '<a class="primary" href="#cast">인물 도감으로 '+icon('arrow')+'</a></div>'
 }
 const actionFocus=target=>{
  if(target?.dataset){
@@ -480,7 +486,6 @@ document.addEventListener('click',e=>{
  }
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
- if('collection'in d&&detail){window.HavenCollection?.open(detail.c,Number(d.collection));return}
  if('mark'in d){savePins(book.get(d.mark));return}
  if('photo'in d){imageBox(d.photo,b.querySelector('img').alt);return}
  if('shut'in d){glass.close();return}
@@ -492,11 +497,20 @@ document.addEventListener('click',e=>{
   return
  }
  if('zoom'in d){zoomScene();return}
- if('group'in d){if(route==="inner"&&(group===groups.length)!==(Number(d.group)===groups.length))innerPose=1;group=Number(d.group);filterChange()}
+ if('group'in d){if(inside&&(group===groups.length)!==(Number(d.group)===groups.length))innerPose=1;group=Number(d.group);filterChange()}
  if('time'in d){season=Number(d.time);if(route==='festival')history.replaceState(null,'','#festival/'+wear[season+4].id);filterChange()}
  if('clothes'in d){
-  if(fest!==!!Number(d.clothes)&&chosen>=24)chosen=2;
-  fest=!!Number(d.clothes);filterChange()
+  const v=Number(d.clothes),prev=inside,town=route==='town',old=wardrobeIndex(),n=poseIndex();
+  inside=v===2;fest=v===1;
+  if(prev!==inside){
+   const residents=group===groups.length;
+   if(!inside&&residents)group=-1;
+   if(town){if(inside)innerPose=townPose;else townPose=innerPose}
+   else if(inside)innerPose=sameExpression(cast[0],old,n,8);
+   else chosen=residents?2:sameExpression(cast[0],old,n,wardrobeIndex());
+   history.replaceState(null,'','#'+route+(inside?'/inner':''))
+  }else if(old!==wardrobeIndex()&&chosen>=24)chosen=2;
+  filterChange()
  }
  if('reset'in d){group=-1;query.value='';innerPose=townPose=1;filterChange()}
  if('person'in d)shiftPerson(Number(d.person));
@@ -505,14 +519,14 @@ document.addEventListener('click',e=>{
  if('wardrobe'in d||'fitting'in d){
    const x=Number(d.wardrobe??d.fitting);
    if('fitting'in d)detail.n=1;
-   else if(x===8||detail.x===8)detail.n=poseFor(detail.c,x,1);
+   else if(x===8||detail.x===8)detail.n=sameExpression(detail.c,detail.x,detail.n,x);
    else if(detail.n>=24&&(detail.x>=4)!==(x>=4))detail.n=2;
    detail.compare=false;detail.x=x;drawProfile()
  }
  actionFocus(b)
 });
 $('#up').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
-form.onchange=()=>{if(route==='town')townPose=Number(form.value);else if(route==='inner')innerPose=Number(form.value);else chosen=Number(form.value);renderGrid()};
+form.onchange=()=>{if(inside)innerPose=Number(form.value);else if(route==='town')townPose=Number(form.value);else chosen=Number(form.value);renderGrid()};
 query.addEventListener('input',renderGrid);
 folio.addEventListener('change',e=>{if(e.target.id==='scene'){detail.n=Number(e.target.value);drawProfile();$('#scene').focus({preventScroll:true})}});
 folio.addEventListener('cancel',e=>{e.preventDefault();back()});
@@ -525,7 +539,6 @@ for(const dialog of [folio,glass])dialog.addEventListener('click',e=>{
  }
 });
 window.addEventListener('keydown',e=>{
- if(window.HavenCollection?.active())return;
  if(!detail||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select,textarea')||!['ArrowLeft','ArrowRight'].includes(e.key))return;
  e.preventDefault();const d=e.key==='ArrowLeft'?-1:1;
  if(glass.open||e.shiftKey){if(!detail.compare)move(d)}else shiftPerson(d);
@@ -541,7 +554,6 @@ document.addEventListener('touchend',e=>{
  if(Math.abs(dx)>58&&Math.abs(dx)>1.6*Math.abs(dy))move(dx>0?-1:1)
 },{passive:true});
 window.addEventListener('hashchange',parseHash);
-window.addEventListener('storage',e=>{if(e.key===pinsKey){pins=new Set(readPins());$('#count').textContent=pins.size;renderGrid();if(folio.open)drawProfile()}});
+window.addEventListener('storage',e=>{if(e.key===pinsKey){pins=new Set(readPins());$('#count').textContent=pins.size;if(!cards.hidden)renderGrid();if(folio.open)drawProfile()}});
 parseHash();
 })();
-

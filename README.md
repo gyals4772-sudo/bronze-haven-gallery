@@ -1,6 +1,6 @@
 # 브론즈 헤이븐
 
-[인물 도감](https://gyals4772-sudo.github.io/bronze-haven-gallery/) · [거리의 주민](https://gyals4772-sudo.github.io/bronze-haven-gallery/#town) · [축제 화보](https://gyals4772-sudo.github.io/bronze-haven-gallery/#festival) · [속옷 도감](https://gyals4772-sudo.github.io/bronze-haven-gallery/#inner) · [구역 안내](https://gyals4772-sudo.github.io/bronze-haven-gallery/#districts) · [플레이 안내](https://gyals4772-sudo.github.io/bronze-haven-gallery/#guide)
+[인물 도감](https://gyals4772-sudo.github.io/bronze-haven-gallery/) · [거리의 주민](https://gyals4772-sudo.github.io/bronze-haven-gallery/#town) · [축제 화보](https://gyals4772-sudo.github.io/bronze-haven-gallery/#festival) · [세계관](https://gyals4772-sudo.github.io/bronze-haven-gallery/#world) · [구역 안내](https://gyals4772-sudo.github.io/bronze-haven-gallery/#districts) · [플레이 안내](https://gyals4772-sudo.github.io/bronze-haven-gallery/#guide)
 
 ![청동종 시장의 어느 아침](play/market.jpg)
 
@@ -24,10 +24,12 @@
 
 [장면 목록](catalog.csv)에서 한국어 이름과 그림 파일, 장면별 링크를 확인할 수 있습니다. 파일 번호는 이 도감의 표시 순서입니다.
 
-## 소장 장면 열기
+## 세계관과 의상
 
-인물 카드에서 19+ 소장 장면을 선택한 뒤 기기의 `.bhpack` 파일을 열어 주세요. 같은 탭에서 다른 인물의 장면도 볼 수 있습니다. 도감과 별도로, 나체와 성행위 묘사가 포함된 [성인 전용 장면 자료 2,201장](art/19plus/)은 인물별로 정리되어 있습니다.
+[세계관](https://gyals4772-sudo.github.io/bronze-haven-gallery/#world)에서 항구의 유래와 세 가문을 만나 보세요. [페니와 물가](https://gyals4772-sudo.github.io/bronze-haven-gallery/#world/money)에서 일당과 식비, 숙박비를 계산하고 [전투력](https://gyals4772-sudo.github.io/bronze-haven-gallery/#world/power)에서 36명의 실력을 살펴볼 수 있어요. [사계절과 축제](https://gyals4772-sudo.github.io/bronze-haven-gallery/#world/calendar)에서는 각 계절의 마지막 날을 소개합니다.
 
-브라우저는 선택한 파일에서 현재 보는 시트만 읽습니다. 파일과 장면 선택 기록은 서버로 전송하지 않습니다. ‘소장팩 닫기’를 누르거나 페이지를 새로 고치면 연결이 해제됩니다.
+인물 도감의 의상에서 일상복, 축제복, 속옷을 바꿀 수 있어요. 속옷 장면은 주요 인물 36명과 거리의 주민 7명에게 있어요.
+
+도감과 별도로, 나체와 성행위 묘사가 포함된 [성인 전용 장면 자료 2,201장](art/19plus/)은 인물별로 정리되어 있습니다.
 
 글꼴은 [Hahmlet](type/OFL.txt)을 사용했습니다. 캐릭터와 그림은 브론즈 헤이븐 제작자의 작품입니다.

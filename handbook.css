@@ -1,0 +1,147 @@
+/* Brass-edged town guide */
+.bar{gap:22px}
+.bar nav{gap:clamp(17px,2.55vw,42px)}
+.bar nav a{gap:5px}
+footer .wrap{gap:13px 20px;padding-block:20px}
+#worldBody{--edge:#cebc9c;--cream:#fffaf0;--port:#174a4d}
+#worldBody h2{font-size:clamp(22px,2.3vw,29px);line-height:1.4}
+#worldBody h3{font-size:clamp(18px,1.6vw,21px);letter-spacing:-.04em;line-height:1.42}
+#worldBody p{line-height:1.78;margin-top:8px;color:#554e44}
+.hb-menu a{display:inline-flex;align-items:center;justify-content:center;min-height:43px}
+.hb-heading{margin:39px 0 21px}
+.hb-menu+.hb-heading{margin-top:26px}
+.hb-menu+.hb-history{margin-top:26px}
+#worldBody .hb-heading p{margin-top:6px}
+.hb-history,.hb-places,.hb-accounts,.hb-seasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,30px)}
+.hb-plate,.hb-houses article,.hb-estate a,.hb-accounts section,.hb-seasons a{border-radius:10px;border:1px solid var(--edge);overflow:hidden;background:var(--cream);box-shadow:0 5px 12px #4b30110b}
+.hb-plate{display:flex;flex-direction:column}
+.hb-plate>div,.hb-copy,.hb-seasons a>span{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(17px,2vw,26px);flex:1}
+.hb-plate>img,.hb-art>img,.hb-estate a>img,.hb-seasons img{object-fit:cover;aspect-ratio:2.1/1;width:100%;border-bottom:1px solid #b39872}
+.hb-plate a{color:var(--port);margin-top:auto;padding-top:14px;display:inline-block;font-weight:700;font-size:14px}
+.hb-plate a span{font-size:17px;margin-left:5px}
+.hb-plate a:hover{text-decoration:underline;text-underline-offset:4px}
+.hb-houses,.hb-coins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.hb-houses article{display:flex;flex-direction:column}
+.hb-houses .hb-art{display:block;position:relative}
+.hb-houses .hb-art>img{aspect-ratio:1.84/1}
+.hb-art:hover img,.hb-estate a:hover img,.hb-seasons a:hover img{filter:brightness(1.06)}
+.hb-copy,.hb-accounts section{padding:clamp(17px,1.85vw,25px)}
+.hb-copy small,.hb-seasons small{color:#855125;font-weight:700;font-size:13px;display:block;margin-bottom:6px}
+.hb-copy p,.hb-places p{padding-bottom:16px;font-size:14px}
+.hb-people{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:auto}
+.hb-person{flex-direction:row;align-items:center;gap:7px;width:fit-content;height:auto;max-width:100%;font-weight:650;font-size:13px;color:#1a4146;background:#faf4e6;border:1px solid #d5c4a4;border-radius:22px;padding:2px 12px 2px 2px}
+.hb-person:hover{border-color:#8c6943;background:#f7eacd}
+.hb-person img{width:36px;height:36px;object-fit:cover;border-radius:50%;background:#ede3d4;background:color-mix(in srgb,var(--tone) 30%,#fff5e0)}
+.hb-places{gap:0 32px}
+.hb-places article{display:flex;flex-direction:column;align-items:flex-start;padding:19px 0 23px;border-top:1px solid var(--edge)}
+.hb-places h3:before{content:'✦';font-size:14px;color:#9b632c;margin-right:8px;vertical-align:middle}
+.hb-coins{display:grid;gap:0;border-block:1px solid var(--edge);padding:20px 0;margin-bottom:26px}
+.hb-coins>div{display:flex;align-items:center;gap:18px;padding-inline:clamp(5px,3vw,38px)}
+.hb-coins>div+div{border-left:1px solid var(--edge)}
+.hb-coins span{display:flex;flex-direction:column;gap:3px}
+.hb-coins small{font-size:13px;color:var(--sub)}
+.hb-coins strong{font:700 19px var(--serif)}
+.hb-coins em{font:700 21px Georgia,serif;letter-spacing:0;color:#8c5121;margin-left:5px}
+.hb-coins i{--dark:#824527;--tan:#d99661;--light:#ffddae;flex:none;display:grid;place-items:center;border-radius:50%;width:66px;aspect-ratio:1;color:var(--dark);background:linear-gradient(133deg,var(--light),var(--tan) 45%,var(--light) 85%);box-shadow:inset 0 0 0 1px var(--dark),inset 0 0 0 3px var(--light),inset 0 0 0 4px var(--dark),0 3px 0 var(--dark),0 5px 6px #52300825}
+.hb-coins i b{display:grid;place-items:center;font:700 22px Georgia,serif;letter-spacing:-.035em;line-height:1;width:78%;height:78%;border:1px dashed currentColor;border-radius:50%;text-shadow:0 1px var(--light)}
+.hb-coins>div:nth-child(2) i{--dark:#4b5b68;--tan:#a4b2be;--light:#f8fcff}
+.hb-coins>div:nth-child(3) i{--dark:#80501e;--tan:#e8b84f;--light:#fff4af}
+.hb-ledger{margin:13px 0 0;font-variant-numeric:tabular-nums}
+.hb-ledger>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-top:1px solid #e6d9c2;padding:9px 0}
+.hb-ledger>div:last-child{padding-bottom:0}
+.hb-ledger dd{margin:0;font-size:16px;font-weight:700;color:#174a4d;white-space:nowrap}
+.hb-ledger dd small{color:#93511e;margin-left:3px}
+#worldBody .hb-accounts p{margin-top:18px;padding-top:15px;border-top:1px solid #dfcfb5;font-size:14px}
+.hb-purse,.hb-post{margin-top:25px;background:linear-gradient(105deg,#112d37,#1b484e);color:#fff6dc;border:1px solid #184248;border-radius:10px;padding:clamp(21px,3vw,36px);outline:1px solid #edcf914a;outline-offset:-6px}
+.hb-purse{display:grid;grid-template-columns:1fr minmax(280px,1fr);align-items:center;gap:30px}
+.hb-purse small{display:block;font-size:13px;font-weight:650;color:#ffda93;margin-bottom:6px}
+#worldBody .hb-purse p,#worldBody .hb-post p{color:#e7ebe3;font-size:14px}
+.hb-controls{display:grid;gap:10px}
+.hb-controls>label,.hb-controls>div,.hb-controls>div label{display:flex;align-items:center;gap:12px}
+.hb-controls select{min-width:0;max-width:100%;flex:1;background:#fffbf1;border:1px solid #dac193;border-radius:5px;padding:9px 12px;font-size:16px;color:#132f39;min-height:43px}
+.hb-controls>div label{gap:7px;cursor:pointer;min-height:34px}
+.hb-controls input{margin:0;width:17px;height:17px;accent-color:#d39747}
+.hb-controls output{color:#ffe1a2;border-top:1px solid #ffefd239;padding-top:11px;font-weight:700;font-size:17px;line-height:1.5;font-variant-numeric:tabular-nums}
+.hb-estate a{display:flex;flex-direction:column}
+.hb-estate span{display:flex;flex-wrap:wrap;padding:15px 17px;align-items:center;justify-content:space-between;gap:4px 12px}
+.hb-estate strong{font:700 21px Georgia,serif;color:#8e5423}
+.hb-ranks{margin:22px 0 0;padding:0;border-top:1px solid var(--edge)}
+.hb-ranks li{display:grid;grid-template-columns:48px minmax(210px,.9fr) minmax(278px,1.5fr);gap:20px;align-items:center;list-style:none;border-bottom:1px solid var(--edge);padding:20px 0}
+.hb-level{height:51px;display:grid;place-items:center;background:#22474c;color:#fff1c6;clip-path:polygon(50% 0,98% 19%,91% 76%,50% 100%,9% 76%,2% 19%);font:700 25px/1 Georgia,serif}
+.hb-ranks li:nth-child(n+5) .hb-level{background:#714b40}
+.hb-ranks li:nth-child(n+8) .hb-level{background:#825222;color:#ffebac}
+.hb-ranks .hb-people{margin:0}
+#worldBody .hb-ranks p{font-size:14px;margin-top:3px}
+.hb-post h3{color:#ffdf9e}
+.hb-seasons a{display:grid;grid-template-columns:40% 1fr}
+.hb-seasons a img{object-fit:cover;width:100%;height:100%;aspect-ratio:auto;border:0}
+.hb-seasons a>span{padding:18px}
+#worldBody .hb-seasons p{font-size:14px}
+#worldBody .atlas-next{margin-top:32px;text-align:center}
+#guideBody .hb-menu{margin-top:22px}
+#worldBody .hb-estate a>img{max-height:220px}
+#worldBody .hb-estate span{min-width:0}
+@media(max-width:1200px){
+ .bar nav svg{display:none}.bar nav{gap:clamp(12px,1.5vw,20px)}
+ .hb-coins>div{gap:12px;padding-inline:20px}
+ footer .wrap{gap:10px 15px}
+}
+@media(max-width:1020px){
+ .bar{gap:10px}.bar nav{gap:13px}.bar nav a{font-size:14px}
+ .hb-seasons a{grid-template-columns:1fr}
+ .hb-seasons a img{aspect-ratio:2.25;height:auto}
+ .hb-houses{gap:13px}
+ .hb-places{gap:0 20px}
+ .hb-coins i{width:54px}.hb-coins i b{font-size:18px}
+}
+@media(max-width:940px){
+ .bar{height:auto;flex-wrap:wrap;justify-content:space-between;gap:0;min-height:96px;padding-top:7px}.brand{font-size:19px;gap:7px}.brand img{width:34px;height:34px}.bar .saved{font-size:12px;padding:5px 10px}.bar nav{order:2;width:100%;height:46px;gap:0;justify-content:space-between}.bar nav a{font-size:14px;justify-content:center;padding-inline:2px}.bar nav a[aria-current]:after{width:100%;left:0}
+ .hb-coins>div{padding-inline:14px}
+ .hb-ranks li{grid-template-columns:42px 1fr;gap:11px 15px}
+ .hb-level{height:47px}
+ .hb-ranks .hb-people{grid-column:2}
+}
+@media(max-width:760px){
+ .hb-houses,.hb-history,.hb-accounts,.hb-purse{grid-template-columns:1fr}
+ .hb-purse{gap:20px}
+ .hb-houses article{display:grid;grid-template-columns:36% 1fr}
+ .hb-houses .hb-art>img{height:100%;width:100%;object-fit:cover;aspect-ratio:auto}
+ .hb-coins>div{padding-inline:6px;gap:10px}
+ .hb-coins strong,.hb-coins em{font-size:16px}
+ .hb-places{grid-template-columns:1fr}
+ .hb-estate a{flex-direction:row;align-items:stretch}
+ #worldBody .hb-estate a>img{width:36%;aspect-ratio:auto;border:0;min-height:103px;max-height:154px}
+ .hb-estate a span{flex:1;flex-direction:column;align-items:flex-start;justify-content:center}
+ .hb-plate>div{padding:17px}
+ #worldBody .hb-heading p{font-size:14px}
+ .hb-heading{margin-top:27px}
+ .hb-history{gap:16px}
+ .hb-seasons a img{aspect-ratio:1.6}
+ .hb-ranks .hb-person{font-size:12px;gap:5px;padding-right:10px}
+ .hb-person img{width:32px;height:32px}
+}
+@media(max-width:535px){
+ .bar nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:83px;row-gap:2px}.bar nav a{font-size:clamp(12px,3.25vw,14px);letter-spacing:-.045em;white-space:nowrap;gap:3px}.bar nav a[aria-current]{border-radius:5px;background:#f4c87d19}.bar nav a[aria-current]:after{display:block;bottom:0;width:62%;left:19%;height:2px}.bar{padding-bottom:4px}
+ .hb-coins>div{flex-direction:column;text-align:center;gap:9px}.hb-coins strong{display:block}.hb-coins em{display:block;margin-left:0}
+ .hb-coins small{font-size:12px}
+ .hb-menu{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-bottom:16px}
+ .hb-menu a{padding-inline:4px}
+ .hb-seasons{grid-template-columns:1fr}
+ .hb-seasons a img{aspect-ratio:2}
+ .hb-purse{padding:20px 18px}
+ .hb-controls>div label{font-size:14px}
+ .hb-controls>label{flex-wrap:wrap}
+ .hb-controls select{font-size:16px;flex:1 0 160px;padding:8px}
+}
+@media(max-width:535px){
+ .hb-houses article{grid-template-columns:1fr}
+ .hb-houses .hb-art>img{aspect-ratio:2.12}
+ .hb-heading{margin-bottom:13px}
+ .hb-menu+.hb-heading,.hb-menu+.hb-history{margin-top:20px}
+ #worldBody .hb-plate p{font-size:14px}
+ .hb-ranks li{grid-template-columns:37px 1fr;gap:10px}
+ .hb-ranks .hb-people{grid-column:1/-1}
+ .hb-level{height:42px}.hb-controls>div{gap:12px;flex-wrap:wrap}
+ .hb-coins i{width:46px}.hb-coins i b{font-size:16px}
+ .hb-person{min-height:39px}
+}

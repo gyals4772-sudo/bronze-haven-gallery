@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#112c36">
-<meta name="description" content="청동종 시장부터 황동 부두까지, 브론즈 헤이븐 29곳을 둘러보세요. 주요 인물 36명의 의상 9종과 표정, 거리의 주민, 네 계절의 축제를 담았습니다.">
+<meta name="description" content="브론즈 헤이븐의 세 가문, 페니의 가치와 일당, 전투력 9단계를 살펴보세요. 주요 인물 36명의 의상과 표정, 거리의 주민, 29곳의 풍경과 사계절 축제도 만날 수 있어요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gyals4772-sudo.github.io/bronze-haven-gallery/">
 <meta property="og:title" content="브론즈 헤이븐 · 인물 도감">
@@ -15,14 +15,15 @@
 <link rel="icon" href="crest.svg" type="image/svg+xml">
 <link rel="preload" href="type/Hahmlet.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="port/harbour.webp" as="image">
-<link rel="stylesheet" href="haven.css?v=6">
-<link rel="stylesheet" href="collection.css?v=1">
+<link rel="stylesheet" href="haven.css?v=7">
+<link rel="stylesheet" href="handbook.css?v=2">
 <script src="data.js?v=6" defer></script>
-<script src="collection.js?v=1" defer></script>
-<script src="haven.js?v=8" defer></script>
+<script src="handbook.js?v=2" defer></script>
+<script src="haven.js?v=10" defer></script>
 </head>
 <body>
 <svg id="symbols" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+<symbol viewBox="0 0 24 24" id="compass-icon"><circle cx="12" cy="12" r="9"/><path d="m16 7-2.5 6.5L7 16l2.5-6.5Z"/></symbol>
 <symbol viewBox="0 0 24 24" id="book"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
 <symbol viewBox="0 0 24 24" id="ribbon"><path d="M6 4a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 4v17l-6-4.5L6 21Z"/></symbol>
 <symbol viewBox="0 0 24 24" id="star"><path d="M12 2c1.5 7 3 8.5 10 10-7 1.5-8.5 3-10 10-1.5-7-3-8.5-10-10C9 10.5 10.5 9 12 2Z"/></symbol>
@@ -38,7 +39,7 @@
 <symbol viewBox="0 0 24 24" id="pin"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
 <symbol viewBox="0 0 24 24" id="heart"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z"/></symbol>
 </svg>
-<a class="skip" href="#directory">인물 목록으로 이동</a>
+<a class="skip" href="#directory">본문으로 이동</a>
 <header class="mast">
  <div class="wrap bar">
   <a class="brand" href="#cast"><img src="crest.svg" width="42" height="42" alt=""><span>브론즈 헤이븐</span></a>
@@ -46,7 +47,7 @@
    <a href="#cast"><svg><use href="#book"/></svg>인물 도감</a>
    <a href="#town"><svg><use href="#pin"/></svg>주민</a>
    <a href="#festival"><svg><use href="#star"/></svg>축제 화보</a>
-   <a href="#inner"><svg><use href="#heart"/></svg>속옷 도감</a>
+   <a href="#world"><svg><use href="#compass-icon"/></svg>세계관</a>
    <a href="#districts"><svg><use href="#pin"/></svg>구역 안내</a>
    <a href="#guide"><svg><use href="#map"/></svg>플레이 안내</a>
   </nav>
@@ -91,41 +92,11 @@
   <div class="cards" id="cards"></div>
   <section id="atlasBody" hidden></section>
   <section id="guideBody" hidden></section>
+  <section id="worldBody" aria-label="브론즈 헤이븐 세계관" hidden></section>
   <noscript>브론즈 헤이븐 인물 도감은 자바스크립트가 필요합니다. <a href="catalog.csv">전체 그림 목록 내려받기</a></noscript>
  </div>
 </main>
-<footer><div class="wrap"><span><img alt="" src="crest.svg" width="28" height="28"> BRONZE HAVEN</span><a href="#cast">인물 도감</a><a href="#town">주민</a><a href="#festival">축제 화보</a><a href="#inner">속옷 도감</a><a href="#districts">구역 안내</a><a href="#guide">플레이 안내</a><a href="https://lunatalk.chat/character/detail/76611" target="_blank" rel="noopener noreferrer">루나톡 작품 소개 ↗</a><button type="button" id="up">맨 위로 ↑</button></div></footer>
+<footer><div class="wrap"><span><img alt="" src="crest.svg" width="28" height="28"> BRONZE HAVEN</span><a href="#cast">인물 도감</a><a href="#town">주민</a><a href="#festival">축제 화보</a><a href="#world">세계관</a><a href="#districts">구역 안내</a><a href="#guide">플레이 안내</a><button type="button" id="up">맨 위로 ↑</button></div></footer>
 <dialog id="folio" aria-label="인물 상세 보기"></dialog>
 <dialog id="viewer" aria-label="큰 그림"></dialog>
-<dialog id="owned-album" aria-labelledby="collection-person">
-  <header class="shelf-top">
-    <b class="edition">19+</b>
-    <h2 id="collection-person"></h2>
-    <button id="collection-close" aria-label="소장 장면 닫기" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
-  </header>
-  <div class="shelf-tabs" role="group" aria-label="소장 장면 종류">
-    <button data-set="0">나체 표정</button><button data-set="1">성관계 CG</button>
-  </div>
-  <div class="shelf-pick">
-    <svg class="shelf-icon" aria-hidden="true"><use href="#book"/></svg>
-    <h3>소장팩을 열어 주세요</h3>
-    <p>성인용 장면은 소장팩이 필요해요. 이 기기에 있는 <b>브론즈 헤이븐 소장 장면.bhpack</b>을 선택하면 다른 인물의 장면도 함께 열려요.</p>
-    <input type="file" accept=".bhpack" id="collection-file" hidden>
-    <button id="collection-choose">소장팩 열기</button>
-    <small>이 탭에서만 파일을 읽어요. 서버로 전송하지 않아요.</small>
-  </div>
-  <div class="shelf-view" hidden>
-    <button class="shelf-frame" aria-label="장면 확대" aria-pressed="false">
-      <canvas width="512" height="512" role="img"></canvas>
-      <span aria-hidden="true">확대</span>
-    </button>
-    <div class="shelf-browse">
-      <button aria-label="이전 소장 장면" data-delta="-1"><svg class="leftward" aria-hidden="true"><use href="#next"/></svg></button>
-      <select id="collection-scene" aria-label="소장 장면 선택"></select>
-      <button aria-label="다음 소장 장면" data-delta="1"><svg aria-hidden="true"><use href="#next"/></svg></button>
-    </div>
-    <div class="shelf-bottom"><span aria-live="polite"></span><button id="collection-remove">소장팩 닫기</button></div>
-  </div>
-  <p id="collection-status" role="status"></p>
-</dialog>
 </body></html>
