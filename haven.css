@@ -255,3 +255,6 @@ dialog[open]{animation:folio-in .18s ease-out}
  .outfits button,.rail span{font-size:11px}.profile-name h2{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.lt-room{display:inline-flex;color:#1e5c5f;font-size:13px;font-weight:700;align-items:center;min-height:38px;padding:6px 0;margin:2px 0 0;text-decoration:underline;text-underline-offset:4px}.card-info small{word-break:keep-all;overflow-wrap:anywhere}footer .wrap{flex-wrap:wrap}
+
+.tour.chores figure{grid-column:auto}.tour.chores button img{aspect-ratio:918/614;object-fit:contain}.tour.chores figure:last-child{grid-column:1/-1}

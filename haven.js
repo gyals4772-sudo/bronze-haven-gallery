@@ -5,6 +5,23 @@ const $=s=>document.querySelector(s);
 const icon=(name,extra='')=>'<svg aria-hidden="true" class="'+extra+'"><use href="#'+name+'"/></svg>';
 const clean=x=>String(x).normalize('NFC').toLowerCase().replace(/[\s·.!_-]/g,'');
 const all=cast.concat(extras),book=new Map(all.map(c=>[c.id,c]));
+const daily={
+ m1:['마르타 빵집 · 시장','아침 일찍 마르타 빵집에서 식사합니다. 오전 10시부터 청동종 시장을 둘러보고 오후 4시면 빵집으로 돌아와요.'],
+ m2:['북문 · 북쪽 숲 · 길드','새벽엔 북문 성벽 광장에, 아침 8시부터는 북쪽 숲에 있어요. 오후 4시쯤 모험가 길드에 들렀다가 저녁은 붉은 멧돼지 주점에서 먹습니다.'],
+ m3:['물안개 학구 · 시장','학구를 돌며 책을 배달합니다. 정오에는 마르타 빵집에서 점심을 먹고, 오후 5시가 지나면 청동종 시장으로 향해요.'],
+ m4:['시장 · 광산 · 부두','아침엔 청동종 시장에서 재료를 살핍니다. 오전 11시에 북부 광산으로, 오후 3시에 황동 부두로 옮겨 다니다 저녁 6시엔 주점에서 쉽니다.'],
+ m5:['시내 다섯 구역','청동종 시장과 황동 부두, 은빛 언덕, 물안개 학구, 북문 성벽 광장으로 편지를 나릅니다. 날짜와 시간에 따라 배달 순서가 달라져요.'],
+ m6:['크레스트 · 드 베르 저택','폰 크레스트 저택과 드 베르 구 저택에서 회색 작업복을 입고 청소와 식사 준비를 맡아요.'],
+ m7:['은빛 언덕의 세 저택','폰 크레스트, 로즈, 드 베르 가문의 저택에서 손님을 안내하고 집안일을 살핍니다.'],
+ m8:['로즈 백작 저택','은빛 언덕 로즈 백작 저택의 접객 담당이에요. 남색 앞치마 차림으로 응접실과 다과 자리를 준비합니다.'],
+ m9:['은빛 신전','은빛 언덕의 신전에서 예배를 안내합니다. 곤란한 일을 겪은 사람을 도울 물품을 찾기도 해요.'],
+ m10:['북문 성벽 광장','북문을 지키며 도시를 드나드는 사람들을 확인합니다. 성문 양쪽 초소를 살펴보세요.'],
+ m11:['은빛 기사단 본부','은빛 언덕의 기사단 본부에서 당직을 섭니다. 훈련에도 끄떡없는 튼튼한 보급품을 눈여겨봐요.'],
+ m12:['뒷골목 · 시장 · 북문','뒷골목 천막에서 지냅니다. 오전 10시에는 청동종 시장에서, 정오부터 오후 2시까지는 북문에서 빵과 동전을 구해요.'],
+ m13:['뒷골목 · 주점','낮에는 등불방에서 쉬고 오후 3시에 붉은 멧돼지 주점에서 늦은 식사를 합니다. 오후 5시부터 새벽까지 뒷골목 등불 아래에서 손님을 기다려요.']
+};
+for(const c of extras)[c.place,c.bio]=daily[c.id];
+const privateBook=c=>!c.poses||[1,2,3,6,8,12,13].includes(Number(c.id.slice(1)))?'<a class="lt-room" href="https://lunatalk.chat/character/detail/76611#charDescriptionHost" target="_blank" rel="noopener noreferrer">루나톡 작품 소개 · 19+ 인물 도감 ↗</a>':'';
 const isTown=c=>!!c.poses;
 const wardrobes=(c,x)=>isTown(c)?{id:'town',name:'주민 기본복',label:'주민',scenes:c.poses}:wear[x];
 const poseFor=(c,x,n)=>isTown(c)?(n<=c.poses.length?n:1):n<=wear[x].scenes.length?n:2;
@@ -73,7 +90,7 @@ function writeControls(){
  if(!mine&&!album){
   form.innerHTML=optionMarkup(town?extras[0]:cast[0],x,poseIndex());
  }
- query.placeholder=town?'주민 이름 검색':'이름, 직업, 장소, 선물 검색';
+ query.placeholder=town?'주민 이름, 활동지 검색':'이름, 직업, 장소, 선물 검색';
  query.setAttribute('aria-label',query.placeholder);
  const note=$('#festivalNote');note.innerHTML='';
  if(album){
@@ -84,7 +101,7 @@ function writeControls(){
 }
 function card(c,i,n){
  const one=isTown(c),wide=!one&&n===25&&i>3,full=!one&&n===1,srcName=describe(c,i,n);
- const sub=one?'표정과 상황 '+c.poses.length+'종':wide?wear[i].scenes[24]:c.role;
+ const sub=one?c.place:wide?wear[i].scenes[24]:c.role;
  return '<article class="card" style="--tone:'+(c.colour||'#5d8892')+'"><a class="card-main" href="'+ref(c,i,n)+'" aria-label="'+srcName+' 보기">'+
  '<span class="paint '+(wide?'cg':full?'whole':'')+'"><img loading="lazy" decoding="async" alt="'+srcName+'" src="'+src(c,i,n)+'"></span>'+
  '<span class="card-info"><b>'+c.name+'</b><small>'+sub+'</small></span></a>'+pin(c)+'</article>'
@@ -138,7 +155,7 @@ function drawProfile(first=false){
  const deck=found.some(o=>o.id===c.id)?found:town?extras:cast;
  const item=deck.indexOf(c)+1;
  const sc=folio.scrollTop;
- const meta=town?'<p class="intro-line">항구에서 마주치는 주민입니다. 표정과 상황을 골라 보세요.</p>':
+ const meta=town?'<p class="intro-line">'+c.bio+'</p>':
    '<p class="intro-line">'+c.bio+'</p><dl class="stats"><div><dt>활동지</dt><dd>'+c.place+'</dd></div><div><dt>생일</dt><dd>'+c.birth+'</dd></div><div><dt>특기</dt><dd>'+c.skill+' · '+c.post+'</dd></div><div><dt>선물</dt><dd>'+c.gift.join(' · ')+'</dd></div></dl>';
  const costume=town?'':'<div class="subhead"><b>의상</b><button data-compare aria-pressed="'+compare+'">'+icon(compare?'book':'grid')+(compare?'한 벌씩 보기':'8벌 한눈에')+'</button></div><div class="outfits">'+wear.map((o,j)=>mtab('wardrobe',j,j<4?o.label:o.label,j===x&&!compare)).join('')+'</div>';
  const choices='<div class="subhead"><b>표정과 상황</b><span>'+n+' / '+w.scenes.length+'</span></div><div class="scene-controls"><button data-step="-1" aria-label="이전 장면">'+icon('next','leftward')+'</button><select aria-label="장면 선택" id="scene">'+optionMarkup(c,x,n)+'</select><button data-step="1" aria-label="다음 장면">'+icon('next')+'</button></div>';
@@ -148,7 +165,7 @@ function drawProfile(first=false){
  '<div class="layout">'+(compare?comparison(c):large)+
  '<div class="details"><div class="meta">'+(town?'거리의 주민':groups[c.group])+'　·　'+c.id.toUpperCase()+'</div>'+
  '<div class="profile-name"><h2>'+c.name+'</h2>'+pin(c)+'<button aria-label="이 장면 링크 복사" data-share title="이 장면 링크 복사">'+icon('link')+'</button></div><small aria-live="polite" class="notice"></small>'+(town?'':'<span class="position">'+c.role+'</span>')+
- '<div class="profile-details">'+meta+'</div><div class="closet">'+costume+(compare?'':choices)+'</div></div></div>';
+ '<div class="profile-details">'+meta+privateBook(c)+'</div><div class="closet">'+costume+(compare?'':choices)+'</div></div></div>';
  if(first){folio.querySelector('[data-close]').focus({preventScroll:true});folio.scrollTop=0}
  else{folio.scrollTop=sc}
  refreshLink();
@@ -213,6 +230,11 @@ const startStories=[
  ['여행자로 첫발','기본 시작은 북문 성벽 광장입니다. 릴리에게 길을 물어보고 길드에서 일감을 찾으세요. 돈을 모아 공방을 산 뒤 전공을 정할 수도 있어요.'],
  ['공방 열기','청동종 시장의 공방 열쇠와 480P를 받고 시작합니다. 대장간은 기사단 장검, 연금술은 치유 포션이 첫 조합법입니다.']
 ];
+const kitchen=[
+ ['sweep','바닥을 쓱쓱','동거인에게 청소를 부탁하면 집안을 다니며 빗자루를 듭니다.'],
+ ['cook','한 숟갈 먼저 맛볼까요?','주방에서 요리하는 동료에게 오늘의 메뉴를 물어보세요.'],
+ ['dinner','식탁 맞은편의 빈 의자','함께 주방으로 와서 식탁에 자리를 잡아 보세요. 빵 한 조각을 나누며 오늘 일을 이야기할 수 있습니다.']
+];
 const tour=[
  ['market','청동종 시장','광장의 사람에게 말을 걸어 보세요. 함께 다니기로 한 동료는 이동할 때 따라옵니다.'],
  ['map','황동 부두에서 다음 목적지로','숲에선 약초와 버섯을, 광산에선 보석을 찾아보세요. 낚싯대와 미끼가 있다면 부두에서 물고기를 낚을 수도 있어요. 걸으면 5m마다 1분이 흐르고, 멈춰 있거나 이동 메뉴를 쓸 때는 흐르지 않아요.'],
@@ -227,6 +249,7 @@ function showGuide(){
  if($('#guideBody').childElementCount)return;
  $('#guideBody').innerHTML='<h2>어디서 시작할까요?</h2><div class="beginnings">'+startStories.map(([title,line],i)=>'<article><span>0'+(i+1)+'</span><h3>'+title+'</h3><p>'+line+'</p></article>').join('')+
  '</div><h2>3D로 걷고, 대화로 이어 가요</h2><p>직접 만든 물건이나 수집한 재료는 장부에 기록됩니다. 다음 메시지를 보내면 그동안의 행동이 대화로 이어져요. 생선 한 마리를 팔 때도 누구에게 얼마에 팔지 직접 흥정할 수 있어요.</p><div class="tour">'+tour.map(shotFigure).join('')+'</div>'+
+ '<h2>집으로 돌아오면</h2><p>함께 사는 동료와 청소하고, 주방에서 음식을 준비하고, 마주 앉아 식사해 보세요.</p><div class="tour chores">'+kitchen.map(shotFigure).join('')+'</div>'+
  '<h2>계절마다 15일, 마지막 날엔 축제</h2><p>수확제에는 화살 세 발로 실력을 겨루고, 별빛축제에는 심사위원으로 참가하세요. 사진을 누르면 실제 축제 현장을 크게 볼 수 있어요.</p><div class="tour festivals">'+festivals.map(([f,place,words],i)=>shotFigure([wear[i+4].id,ordinary[i]+'　·　'+f,words])).join('')+
  '</div><a class="primary" href="#festival">축제 화보 보기 '+icon('arrow')+'</a><div class="note">'+
  '<h2>얼굴과 이름이 궁금할 때</h2><p>주요 인물은 계절별 일상복 4종과 축제복 4종, 실내복 1종을 입습니다. 공개 도감에서는 일상복과 축제복 8종을 비교할 수 있어요. 바다축제 의상은 수영복입니다. 주민 13종은 각자 가진 표정과 상황에 맞춰 소개합니다.</p>'+
