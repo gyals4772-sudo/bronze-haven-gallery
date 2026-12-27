@@ -352,7 +352,8 @@ function drawProfile(first=false){
  '<div class="layout">'+(compare?comparison(c):large)+
  '<div class="details">'+(town?'':'<div class="meta">'+groups[c.group]+'　·　'+c.id.toUpperCase()+'</div>')+
  '<div class="profile-name"><h2>'+c.name+'</h2>'+pin(c)+'<button aria-label="이 장면 링크 복사" data-share title="이 장면 링크 복사">'+icon('link')+'</button></div><small aria-live="polite" class="notice"></small>'+(town?'':'<span class="position">'+c.role+'</span>')+
- (town?'':'<div class="profile-details">'+meta+'</div>')+'<div class="closet">'+costume+(compare?'':choices)+'</div></div></div>';
+ (town?'':'<div class="profile-details">'+meta+'</div>')+'<div class="closet">'+costume+(compare?'':choices)+
+ (hasInner(c)&&!compare&&window.HavenCollection?HavenCollection.controls(town):'')+'</div></div></div>';
  if(first){folio.querySelector('[data-close]').focus({preventScroll:true});folio.scrollTop=0}
  else{folio.scrollTop=sc}
  refreshLink();
@@ -372,6 +373,7 @@ function move(d){
  detail.n=(n-1+d+m)%m+1;drawProfile();if(glass.open)zoomScene();
 }
 function leave(){
+ window.HavenCollection?.close();
  if(glass.open)glass.close();
  if(folio.open)folio.close();
  document.body.classList.remove('locked');detail=null;
@@ -478,6 +480,7 @@ document.addEventListener('click',e=>{
  }
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
+ if('collection'in d&&detail){window.HavenCollection?.open(detail.c,Number(d.collection));return}
  if('mark'in d){savePins(book.get(d.mark));return}
  if('photo'in d){imageBox(d.photo,b.querySelector('img').alt);return}
  if('shut'in d){glass.close();return}
@@ -522,6 +525,7 @@ for(const dialog of [folio,glass])dialog.addEventListener('click',e=>{
  }
 });
 window.addEventListener('keydown',e=>{
+ if(window.HavenCollection?.active())return;
  if(!detail||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select,textarea')||!['ArrowLeft','ArrowRight'].includes(e.key))return;
  e.preventDefault();const d=e.key==='ArrowLeft'?-1:1;
  if(glass.open||e.shiftKey){if(!detail.compare)move(d)}else shiftPerson(d);

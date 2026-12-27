@@ -1,0 +1,61 @@
+/* The reader inherits the binding, brass and paper of the public folio. */
+.shelf-links{display:grid;align-items:center;grid-template-columns:max-content 1fr 1fr;gap:6px;margin-top:15px;padding-top:13px;border-top:1px solid #dbcaa9;color:#5b4944}
+.edition{display:inline-flex;align-items:center;justify-content:center;background:#743c4a;color:#fff7ec;height:21px;padding:0 6px;font:700 12px/1 system-ui,sans-serif;letter-spacing:0;border-radius:4px}
+.shelf-links>span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:650;margin-right:5px}
+.shelf-links button,.shelf-tabs button{border:1px solid #ccbda7;border-radius:5px;min-height:39px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:600;background:#fffcf6}
+.shelf-links button:hover,.shelf-tabs button:hover{border-color:#966f4a;background:#f7ebd4}
+.shelf-links small{color:#876941;font-size:11px;font-variant-numeric:tabular-nums}
+#owned-album{width:min(536px,calc(100% - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);max-width:none;overflow-x:hidden;overscroll-behavior:contain;color:var(--ink)}
+#owned-album [hidden]{display:none!important}
+#owned-album button,#owned-album select{min-height:42px}
+.shelf-top{position:sticky;top:0;display:flex;align-items:center;gap:12px;padding:4px 8px 4px 18px;color:#fff5da;background:#113440;border-bottom:1px solid #b5996e;z-index:2}
+.shelf-top .edition{border:1px solid #cfac87;color:#ffe9ca;background:transparent}
+.shelf-top h2{font:700 18px/1.4 var(--serif);letter-spacing:-.02em;margin:0 auto 0 0}
+.shelf-top h2,.shelf-bottom span,.shelf-links button{word-break:keep-all;overflow-wrap:anywhere}
+#collection-close{flex:none;display:grid;place-items:center;width:42px;border-radius:6px}
+#collection-close:hover{background:#ffffff24}
+.shelf-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 18px 0}
+.shelf-tabs button{font-size:14px}
+.shelf-tabs button[aria-pressed="true"]{color:#fff8e9;background:#235562;border-color:#235562;box-shadow:inset 0 -3px 0 #ddb470}
+.shelf-pick{text-align:center;padding:28px clamp(16px,5vw,36px) 25px;word-break:keep-all}
+.shelf-pick .shelf-icon{width:36px;height:36px;color:#976534;stroke-width:1.3}
+.shelf-pick h3{font:700 clamp(19px,4vw,23px)/1.45 var(--serif);color:var(--navy);margin:12px 0}
+.shelf-pick p{color:#534c45;max-width:355px;margin:0 auto;font-size:15px;line-height:1.75}
+.shelf-pick b{color:var(--deep);overflow-wrap:anywhere}
+.shelf-pick small{display:block;color:#655947;font-size:13px;line-height:1.55}
+#collection-choose{margin:24px auto 12px;background:var(--deep);padding:11px 27px;color:var(--white);font-weight:700;border-radius:6px}
+#collection-choose:hover{background:#21616b}
+#collection-choose:disabled{opacity:.68;cursor:progress}
+#collection-status{color:#873c42;font-size:14px;text-align:center;line-height:1.55;padding:12px 18px 22px;word-break:keep-all;margin:0}
+#collection-status:empty{display:none}
+.shelf-view{padding:12px 18px 14px}
+.shelf-frame{position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 36%,#e9dcc4,#d7c29b);overflow:hidden;width:100%;border-radius:6px;touch-action:pan-y pinch-zoom;cursor:zoom-in}
+.shelf-frame canvas{display:block;width:min(100%,max(172px,calc(100vh - 270px)));width:min(100%,max(172px,calc(100dvh - 270px)));height:auto;aspect-ratio:1/1}
+.shelf-frame span{position:absolute;bottom:8px;right:8px;background:#0c2638d9;color:#fff8de;border-radius:4px;padding:5px 10px;font-size:12px;line-height:1.4}
+.shelf-browse{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;margin-top:12px}
+.shelf-browse button,.shelf-browse select{display:grid;place-items:center;min-width:0;color:var(--deep);border:1px solid #cdbb9b;border-radius:5px;background:var(--white)}
+.shelf-browse select{font-size:16px;padding:0 8px;width:100%}
+.shelf-browse button:hover{background:#eee0c7}
+.shelf-bottom{margin-top:4px;display:flex;gap:14px;justify-content:space-between;align-items:center;font-size:13px;color:#605549}
+#collection-remove{flex:none;text-decoration:underline;text-underline-offset:4px;color:var(--deep)}
+#owned-album.is-large{width:min(920px,calc(100% - 12px));max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px)}
+#owned-album.is-large .shelf-frame{cursor:zoom-out}
+#owned-album.is-large .shelf-frame canvas{width:min(100%,max(330px,calc(100vh - 114px)));width:min(100%,max(330px,calc(100dvh - 114px)))}
+#owned-album.is-large .shelf-tabs,#owned-album.is-large .shelf-bottom{display:none}
+#owned-album.is-large .shelf-view{padding:0}
+#owned-album.is-large .shelf-browse{margin:4px}
+@media(max-width:760px){
+ .shelf-links button{min-height:44px}
+ #owned-album{width:min(540px,calc(100% - 14px))}
+ .shelf-view{padding:9px 10px 6px}
+ .shelf-tabs{margin:10px 10px 0}
+ .shelf-top{padding-left:12px;gap:8px}
+ .shelf-top h2{font-size:16px}
+ #owned-album.is-large .shelf-frame canvas{width:min(155vw,calc(100vh - 114px));width:min(155vw,calc(100dvh - 114px));max-width:none}
+ #owned-album.is-large .shelf-frame{overflow-x:auto;touch-action:pan-x pan-y pinch-zoom;justify-content:safe center}
+}
+@media(max-width:480px){
+ .shelf-links{grid-template-columns:1fr 1fr}
+ .shelf-links>span{grid-column:1/-1}
+ .shelf-pick{padding:18px 15px}
+}
